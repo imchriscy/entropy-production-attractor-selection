@@ -37,7 +37,7 @@ purpose.
 | `scripts/` | One script per result; each writes a JSON file into `results/` |
 | `tests/` | Independent re-derivations of the paper's claims |
 | `results/` | Machine-readable output; the manuscript quotes nothing that is not here |
-| `paper/` | LaTeX source, figures, and the arXiv submission package |
+| `paper/` | LaTeX source and figures |
 
 ## Some entry points
 

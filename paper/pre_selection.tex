@@ -597,8 +597,10 @@ The chain used above is the density-dependent one of \eqref{eq:master}. Since th
 reactions of \eqref{eq:schlogl-crn} are elementary, the stochastic mass-action
 propensities of the same network are the falling factorials
 \begin{equation}
-R^{+}(m)=F_0V+F_2\frac{m(m-1)}{V},\qquad
-R^{-}(m)=B_0m+B_2\frac{m(m-1)(m-2)}{V^{2}},
+\begin{aligned}
+R^{+}(m)&=F_0V+F_2\frac{m(m-1)}{V},\\
+R^{-}(m)&=B_0m+B_2\frac{m(m-1)(m-2)}{V^{2}},
+\end{aligned}
 \label{eq:massaction-prop}
 \end{equation}
 and it is worth being precise about what changes, because the answer is not
@@ -1998,10 +2000,16 @@ The computations were performed with NumPy, SciPy and Matplotlib.
 \end{acknowledgments}
 
 \bigskip
+\begin{sloppypar}
 \noindent\emph{Data and code availability.}---All numbers quoted in this paper are
 produced by the scripts accompanying it and stored as machine-readable results; a
 verification script re-derives every number in the text and tables from those
-results and fails on any discrepancy.
+results and fails on any discrepancy. The complete source, results and test suite
+are available at
+\end{sloppypar}
+\begin{center}
+\url{https://github.com/imchriscy/entropy-production-attractor-selection}
+\end{center}
 
 \appendix
 
