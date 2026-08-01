@@ -4,7 +4,8 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
-# LaTeX build products; the manuscript is on arXiv, this repo carries the source
+# LaTeX build products. The compiled manuscript is kept so that the repository
+# is readable without a TeX installation.
 *.aux
 *.log
 !results/*.log
@@ -13,3 +14,4 @@ __pycache__/
 *.synctex.gz
 paper/*.pdf
 !paper/figs/*.pdf
+!paper/pre_selection.pdf

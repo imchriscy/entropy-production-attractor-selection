@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: >-
+  Entropy production does not select attractors: closed-form
+  counter-examples, a thermodynamic gauge freedom, and the
+  prefactor that does decide
+message: >-
+  If you use this software or the results it produces, please
+  cite the accompanying paper.
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yang
+    email: imchriscy@gmail.com
+    orcid: 'https://orcid.org/0009-0002-4042-2454'
+    affiliation: Independent Researcher
+abstract: >-
+  Code, data and tests for a study of whether an extremum
+  principle for entropy production selects among the attractors
+  of a driven system. The Schloegl model is built as an open
+  network of elementary reversible mass-action reactions with
+  local detailed balance; along a closed-form family of exactly
+  equally deep attractors the entropy production ratio stays
+  below unity while the occupation ratio rises from 1.68 to
+  33.6. The remaining candidate, the escape prefactor, is
+  obtained by solving the amplitude transport equation along the
+  instantons, and predicts the occupation ratio of a genetic
+  toggle switch from the rate functions alone.
+keywords:
+  - stochastic thermodynamics
+  - entropy production
+  - chemical reaction networks
+  - large deviations
+  - WKB approximation
+  - attractor selection
+  - Kramers prefactor
+license: MIT
+repository-code: >-
+  https://github.com/imchriscy/entropy-production-attractor-selection

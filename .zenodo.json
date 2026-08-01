@@ -1,0 +1,25 @@
+{
+  "title": "Entropy production does not select attractors: closed-form counter-examples, a thermodynamic gauge freedom, and the prefactor that does decide",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Chen, Yang",
+      "affiliation": "Independent Researcher, Hangzhou, China",
+      "orcid": "0009-0002-4042-2454"
+    }
+  ],
+  "description": "<p>Code, data, tests and manuscript source for a study of whether an extremum principle for entropy production selects among the attractors of a driven system.</p><p>The Schl&ouml;gl model is constructed as an open network of elementary reversible mass-action reactions with local detailed balance. Along a closed-form family of exactly equally deep attractors, the entropy production ratio stays below unity while the occupation ratio rises from 1.68 to 33.6, so the steady-state criterion ranks the wells the wrong way. The path formulation inherits the same defects: its finite part equals minus the barrier identically on any single-channel chain, and its remainder diverges with a coefficient equal to the steady-state entropy production. That divergence is shown to be a gauge choice: dividing reactions among chemostatted fuels leaves the generator unchanged entry by entry while sweeping both ratios across unity, and the occupation never moves. What does decide is the escape prefactor, obtained here by solving the amplitude transport equation along the instantons; on a genetic toggle switch it predicts the occupation ratio from the rate functions alone, 1.1712 against a measured 1.1714.</p><p>Every number quoted in the manuscript is produced by the scripts in this archive and stored as machine-readable JSON. A verification script re-derives each of them and fails on any discrepancy, and an independent test suite re-derives the central identities by routes that do not reuse the production code path.</p>",
+  "keywords": [
+    "stochastic thermodynamics",
+    "entropy production",
+    "chemical reaction networks",
+    "large deviations",
+    "WKB approximation",
+    "attractor selection",
+    "Kramers prefactor",
+    "Schlogl model"
+  ],
+  "language": "eng"
+}
