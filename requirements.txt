@@ -1,0 +1,9 @@
+# Versions the results in results/ were produced with.  Nothing here is exotic
+# and the code does not depend on recent features of any of them; these are
+# pinned so that a discrepancy in a re-run can be attributed to the code rather
+# than to the environment.
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.1
+sympy==1.14.0
+pytest==9.1.1

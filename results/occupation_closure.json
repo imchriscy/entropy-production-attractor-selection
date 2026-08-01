@@ -1,0 +1,40 @@
+{
+  "beta2_gamma3": {
+    "truncation": "three",
+    "identity_residuals": {
+      "three": -2.4232785170441584e-06,
+      "four": 0.006797998954586021
+    },
+    "gaussian": 0.18020642976059256,
+    "amplitude_predicted": -0.02215,
+    "amplitude_predicted_err": 0.00063,
+    "amplitude_measured": -0.02198558291883501,
+    "amplitude_relative_error": 0.007478404451315782,
+    "predicted": 0.15805642976059256,
+    "measured": 0.15822084684175755,
+    "measured_fit_err": 0.0006244364853009196,
+    "occupation_predicted": 1.1712322852003687,
+    "occupation_measured": 1.1714248716258826,
+    "occupation_relative_error": 0.00016440356541738403,
+    "depth_pull_fraction": 0.009105076753777308
+  },
+  "beta15_gamma4": {
+    "truncation": "four",
+    "identity_residuals": {
+      "three": -0.010690742506063833,
+      "four": 0.00032837979657418526
+    },
+    "gaussian": 0.5486686757755905,
+    "amplitude_predicted": -0.09641930239788095,
+    "amplitude_predicted_err": 0.0007690992091055352,
+    "amplitude_measured": -0.08775142847653411,
+    "amplitude_relative_error": 0.0987775819930355,
+    "predicted": 0.4522493733777096,
+    "measured": 0.4609172472990564,
+    "measured_fit_err": 0.0020570125299050894,
+    "occupation_predicted": 1.5718438757240412,
+    "occupation_measured": 1.5855276391569821,
+    "occupation_relative_error": 0.008630416206567406,
+    "depth_pull_fraction": 0.008715459065087122
+  }
+}

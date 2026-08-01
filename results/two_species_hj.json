@@ -1,0 +1,128 @@
+{
+ "what": "the depth difference of the two-species network cannot be certified by either route",
+ "lattice": {
+  "V": [
+   70.0,
+   90.0,
+   110.0,
+   140.0,
+   170.0,
+   200.0
+  ],
+  "log_basin_ratio": [
+   1.499621101708,
+   1.493528834844,
+   1.491254146331,
+   1.493528833468,
+   1.499250268086,
+   1.506285322268
+  ],
+  "occupation_ratio_range": [
+   4.442663777044464,
+   4.509946641393542
+  ],
+  "spread": 0.015031175936999874,
+  "non_monotone": true,
+  "minimum_near_V": 110,
+  "models": {
+   "g+k+m/V": {
+    "coef": [
+     -0.0003659885417118666,
+     1.410882683218156,
+     4.431313969506723
+    ],
+    "err": [
+     1.0684691925578234e-05,
+     0.0026834822703377674,
+     0.1508523560347897
+    ],
+    "rms": 0.0002429430161237762,
+    "has_depth": true
+   },
+   "g+k+m/V+q/V2": {
+    "coef": [
+     -0.00041439310070169036,
+     1.3926906373514014,
+     6.547431007801896,
+     -76.2795609275329
+    ],
+    "err": [
+     9.205353639847936e-06,
+     0.002311644397338873,
+     0.12989715175874259,
+     0.003604120369446198
+    ],
+    "rms": 0.00017093873145586976,
+    "has_depth": true
+   },
+   "k+m/V": {
+    "coef": [
+     1.5017267072450613,
+     -0.5120972930515026
+    ],
+    "err": [
+     0.007016519945699089,
+     0.7531120450744097
+    ],
+    "rms": 0.004810650284926946,
+    "has_depth": false
+   },
+   "k+m/V+q/V2": {
+    "coef": [
+     1.5447984399132209,
+     -10.708242104341103,
+     531.8668343742492
+    ],
+    "err": [
+     0.008147503471882683,
+     1.859948772249411,
+     96.07137193891435
+    ],
+    "rms": 0.001436407414512654,
+    "has_depth": false
+   },
+   "k+m/V+q/V2+r/V3": {
+    "coef": [
+     1.6004277715560045,
+     -30.664238063450085,
+     2744.172820888191,
+     -76421.61130052847
+    ],
+    "err": [
+     0.000999317769445966,
+     0.22809469844168034,
+     11.77638986712291,
+     0.3409717082759848
+    ],
+    "rms": 0.00014388451409775497,
+    "has_depth": false
+   }
+  },
+  "conclusion": "g = 0 with three subleading powers fits as well (rms 1.44e-4) as any model carrying a depth term (rms 1.7e-4 to 2.4e-4), so this window does not separate g from the subasymptotic corrections",
+  "bound_on_g": 0.0004,
+  "depth_share_of_gap_at_V200": 0.05355469272995046
+ },
+ "superseded_claim": {
+  "value": 2.8e-11,
+  "how": "two-point fit of -Vg+k at V = 90 and 140",
+  "why_wrong": "two points and two parameters is exactly determined, so g is the two-point slope; the lattice ratio has a minimum near V = 110 and the tuning found the pair lying symmetrically about it. Fitting -Vg+k+m/V over six volumes gives g = -3.7e-4 with m = +4.4, and the implied two-point bias m/(V1 V2) = +3.5e-4 accounts for the cancellation"
+ },
+ "quasipotential_route": {
+  "verdict": "fails on this network",
+  "barrier_lo_by_degree": {
+   "6": 0.005634902,
+   "7": -0.003637007,
+   "8": 0.001040078,
+   "9": 0.000310668
+  },
+  "barrier_hi_by_degree": {
+   "6": 0.003912928,
+   "7": 0.004370606,
+   "8": 0.004051354,
+   "9": 0.004093878
+  },
+  "why": "the hi branch converges to 0.00409 but the lo branch does not converge in degree and is negative at degree 7, which a barrier cannot be. The barriers here are 0.004 against the toggle's 0.056: a saddle this shallow sits close to a fold, and a polynomial asked to represent I over the whole lo basin cannot resolve a barrier that small. Shallow barriers were the deliberate price of a barrier a lattice at V ~ 100 can resolve, and they are exactly what defeats collocation",
+  "method_floor_on_the_toggle": 5e-05
+ },
+ "why_it_does_not_matter": "the thermodynamic gauge leaves the generator elementwise unchanged, so the members being compared share every property of the wells, depth included. Degeneracy is decorative in that argument. It is load bearing in the Schlogl family, where it is analytic, in the circulation gauge, where the base potential is symmetric by construction (tilt t = 0, barriers 0.0324 and 0.0324), and on the toggle, where it rests on seven volumes with error bars and a quasipotential cross-check"
+}

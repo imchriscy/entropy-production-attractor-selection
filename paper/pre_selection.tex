@@ -1,0 +1,2436 @@
+% Full-length article, REVTeX 4.2, PRE style.
+% Compile with: tectonic -X compile pre_selection.tex
+% Figures are produced by ../scripts/make_figures.py into figs/.
+% Every number quoted is checked against results/*.json by
+% ../scripts/check_paper_numbers.py.
+
+\documentclass[aps,pre,reprint,superscriptaddress,floatfix,nofootinbib,
+               longbibliography]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Four double-column figures and six tables congest the top-of-page queue, which
+% leaves floats stranded; give the placement algorithm more room.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.70}
+\renewcommand{\dblfloatpagefraction}{0.70}
+
+\newcommand{\grad}{\nabla}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dive}{\operatorname{div}}
+\DeclareMathOperator{\Hess}{Hess}
+\newcommand{\clo}{c_{\rm lo}}
+\newcommand{\chii}{c_{\rm hi}}
+\newcommand{\slo}{\sigma_{\rm lo}}
+\newcommand{\shi}{\sigma_{\rm hi}}
+\newcommand{\Plo}{P_{\rm lo}}
+\newcommand{\Phii}{P_{\rm hi}}
+
+\begin{document}
+
+\title{Entropy production does not select attractors:\\
+closed-form counter-examples, a thermodynamic gauge freedom,\\
+and the prefactor that does decide}
+
+\author{Yang Chen}
+\email{imchriscy@gmail.com}
+\thanks{ORCID: 0009-0002-4042-2454}
+\affiliation{Independent researcher, Hangzhou, Zhejiang, China}
+
+\date{\today}
+
+\begin{abstract}
+Whether an extremum principle for entropy production selects among the attractors
+of a driven system is an old question, revived by the claim that in a multistable
+chemical network the steady state of highest entropy production is the occupied
+one. That claim has since been narrowed by its own authors, who report that the
+steady-state entropy production ``plays no role'' and relocate the principle onto
+the switching path. We show that the retreat has no stopping point short of
+abandoning entropy production altogether, and we supply the quantity that decides.
+The steady-state criterion is circular as applied, comparing an \emph{extensive}
+entropy production that carries the statistical weight as an explicit factor; the
+intensive claim that survives is testable and false. Building the Schl\"ogl model
+as an explicit open network of elementary reversible mass-action reactions with
+local detailed balance, we exhibit in closed form a one-parameter family of exactly
+equally deep attractors along which $\slo/\shi$ stays below unity while the exact
+occupation ratio rises from $1.68$ to $33.6$, always above it; the ratio is
+$1.83$ to $65.3$ if the network's falling-factorial propensities are used in place
+of the density-dependent ones, so the criterion fails under either mesoscopic
+convention and by the wider margin under the stricter one. The path criterion
+inherits both defects: its finite part equals minus the barrier identically on any
+single-channel chain, and the remainder diverges logarithmically with a coefficient
+that is the steady-state entropy production just retired. That divergence is a
+gauge choice---dividing reactions among chemostatted fuels leaves the generator
+unchanged entry by entry while sweeping both ratios across unity, and the
+occupation never moves. What decides is the escape prefactor, precisely the factor
+the path analysis holds constant. At degeneracy the action difference it is
+compared against vanishes identically, so the discarded factor is not subleading
+but the entire answer. It splits into a local Gaussian volume and a nonlocal Van
+Vleck amplitude obeying a known transport equation, which we solve along the
+instantons. On a genetic toggle switch this predicts the occupation ratio from the
+rate functions alone, $1.1712$ against a measured $1.1714$, with no distribution,
+escape time or lattice as input; that ratio is flattered by an exact local factor,
+and the nonlocal amplitude which the theory must actually supply agrees with the
+lattice to $0.12\%$ there, and on a second network lies inside the width of the
+lattice measurement itself. A corollary answers a question left open since
+1977: the first-order transition point is displaced from the equal-depth point by
+$\varepsilon_c=\log R/(Vg')$ with $R$ the prefactor ratio.
+\end{abstract}
+
+\maketitle
+
+%=======================================================================
+\section{Introduction}
+%=======================================================================
+
+A chemical reaction network in a volume $V$ with several stable macroscopic
+states spends almost all of its time near one of them, and which one is not
+decided by local stability. Freidlin--Wentzell theory answers the question at
+leading exponential order~\cite{FW}: the stationary law behaves as
+$\pi\sim e^{-VI(c)}$ with $I$ the quasipotential, and the global minimiser of
+$I$ carries the mass. Because $I$ is a minimised action over paths, selection
+far from equilibrium is already known not to be a local matter.
+
+There is nonetheless a persistent expectation that it ought to follow from an
+extremum principle applied to a local and thermodynamically meaningful quantity,
+the most cited candidate being the entropy production rate. The idea travels
+under the name maximum entropy production, has been applied from turbulence to
+climate to biological self-organisation~\cite{MartyushevSeleznev2006,Dewar2003,
+Kleidon2010}, and its status is contested. Derivations from information theory
+have been disputed~\cite{Grinstein2007}; explicit counter-examples to its
+nonlinear formulations, both beyond the linear regime and for steady-state
+selection, are already on record~\cite{Polettini2013}; a genuine variational principle holds
+near equilibrium in a precise but much weaker sense, and it is a
+\emph{minimum}~\cite{Prigogine1947,Klein1954,MaesNetocny}; the maximum-calibre
+route yields path ensembles rather than state selection~\cite{Jaynes1980,
+Presse2013}; and a recent review of the thermodynamics of chemical networks
+leaves the selection question open~\cite{RMP2025}. That two opposite extremum
+principles, minimum and maximum entropy production, are both advocated for
+overlapping regimes is itself a sign that the quantity is not the right
+variable~\cite{MartyushevSeleznev2014}.
+
+The specific claim we address is stronger and more recent. Endres~\cite{Endres2017}
+argues that the standard earlier refutation~\cite{NicolisNicolis2010} confused
+the order of the large-volume and long-time limits, and concludes that in a
+multistable system the steady state with the highest entropy production is
+selected, with the bistable Schl\"ogl model~\cite{Schlogl1972} as the worked
+case and a stochastic least-action argument as the general one. The claim is of
+the right kind to be tested. It compares the statistical weights of the states,
+each in principle including the Gaussian width of its peak, against their
+entropy production rates, and it does so on a model whose stationary law is
+available exactly.
+
+It has also, in the meantime, been given up. Cook and Endres~\cite{CookEndres2020}
+find only a weak correlation between steady-state entropy production and
+occupation, state that ``the entropy production at steady state plays no role,''
+and move the principle onto the switching path, where the quantity to be maximised
+becomes the entropy production accumulated along the optimal trajectory. This is a
+substantial concession and it changes what a useful paper on the subject should do.
+Refuting Ref.~\cite{Endres2017} alone would now be arguing with a position its
+author has vacated. We therefore do two things instead. We make the refutation of
+the steady-state criterion airtight rather than statistical, because the reasons it
+fails turn out to be structural and to survive the move to paths; and we then show
+that the path criterion inherits both of them, its finite part being an identity
+and its divergent part a gauge choice. What is left after that is not a weaker
+version of the principle but a different object, the escape prefactor, which
+Ref.~\cite{CookEndres2020} writes down and then holds constant. At degeneracy it is
+everything, and we compute it.
+
+Two observations sharpen what a decisive test must look like.
+
+First, a selection criterion can only be tested where the leading answer is
+silent. If two attractors have different quasipotentials, every criterion
+correlated with $I$ looks correct, because the exponential $e^{-V\Delta I}$
+swamps everything else at large $V$; agreement is then evidence about the
+correlation and not about the criterion. The informative case is exact
+degeneracy, $\Delta I=0$, where the exponential cancels identically and whatever
+remains is doing the deciding. All of our tests are performed there or, in one
+case, in a setting where the two wells are shared exactly rather than merely
+matched. Arranging degeneracy is the main technical cost of this paper and we pay
+it in closed form for the Schl\"ogl model (Sec.~\ref{sec:schlogl}) and by
+constructing families of processes that share one quasipotential by design
+(Secs.~\ref{sec:twospecies} and \ref{sec:circulation}). The last of these is the
+cleanest, because a gauge that preserves the generator entry by entry preserves
+the barriers identically, so no tuning has to be certified at all; on the
+two-species network of Sec.~\ref{sec:twospecies} we tune anyway, but we report a
+bound of $4\times10^{-4}$ on the depth difference rather than an equality, and we
+explain there why the bound is enough.
+
+Second, a criterion built from local data can be refuted decisively rather than
+statistically, by exhibiting one system whose local data can be moved while its
+selected state cannot. This is the strategy of Sec.~\ref{sec:gauge}, and it is
+stronger than a counter-example: it shows that the proposed quantity is not a
+function of the object it is supposed to be predicting.
+
+The paper is organised as follows. Section~\ref{sec:setting} fixes notation for
+the network, the master equation, the WKB expansion and the entropy production,
+and states the local detailed balance condition that makes the last of these
+well defined. Section~\ref{sec:criterion} reads the criterion of
+Ref.~\cite{Endres2017} closely and separates two claims inside it, one circular
+and one testable, and identifies a second issue---weight is peak height there,
+where occupation is basin mass. Section~\ref{sec:schlogl} constructs the
+Schl\"ogl model as an explicit open network and refutes the testable claim in
+closed form on its own worked example. Section~\ref{sec:shift} turns the
+mechanism of that refutation into a positive prediction: the first-order
+transition point is displaced from the equal-depth point by a computable amount.
+Section~\ref{sec:gauge} makes the general argument that $\sigma$ at the
+attractors is not a function of the process, first through a thermodynamic gauge
+freedom on an explicit two-species network (Secs.~\ref{sec:thermogauge}--%
+\ref{sec:twospecies}), and then through a circulation gauge freedom which
+disposes of local criteria generally (Sec.~\ref{sec:circulation}).
+Section~\ref{sec:path} turns to the path formulation of
+Ref.~\cite{CookEndres2020} and shows that it inherits both defects, and that at
+degeneracy its own central relation reduces to the prefactor ratio it sets aside.
+Sections~\ref{sec:transport}--\ref{sec:predict} assemble the escape prefactor for
+multidimensional jump processes, measure it, and predict it from the rates
+alone; Sec.~\ref{sec:transport} is explicit about which parts of that machinery
+are pre-existing. Section~\ref{sec:caustics} establishes that the escape paths used
+carry no caustic, which is what licenses the single-branch theory.
+Section~\ref{sec:discussion} places the result against the maximum-entropy
+production literature, macroscopic fluctuation theory and the landscape--flux
+programme, answers three objections we consider the strongest, and states four
+limitations. Three appendices give the numerical methods, convergence tables,
+and the algebra omitted from the main text.
+
+%=======================================================================
+\section{Setting}
+\label{sec:setting}
+%=======================================================================
+
+\subsection{Network, master equation, WKB}
+
+Let $X(t)\in\mathbb{Z}^d_{\ge0}$ count molecules of $d$ internal species in a
+volume $V$, with reactions indexed by $r$, stoichiometric vectors
+$\nu_r\in\mathbb{Z}^d$ and propensities $Vw_r(c)$ in terms of the
+concentrations $c=X/V$. The master equation is
+\begin{equation}
+\partial_t\pi(m)=V\sum_r\Big[w_r\big(\tfrac{m-\nu_r}{V}\big)\pi(m-\nu_r)
+-w_r\big(\tfrac{m}{V}\big)\pi(m)\Big].
+\label{eq:master}
+\end{equation}
+We assume throughout that the deterministic limit
+$\dot c=F(c)$, $F=\sum_r\nu_rw_r$, has two hyperbolic sinks $\clo$, $\chii$
+separated by one saddle $c_S$, and that the chain is irreducible on the relevant
+lattice, so that a unique stationary $\pi$ exists.
+
+The choice of propensity in \eqref{eq:master} needs to be stated rather than
+assumed, because this paper is about the subleading term and that is exactly the
+order at which the choice acts. Equation \eqref{eq:master} is a density-dependent
+jump process: the propensity is $Vw_r(m/V)$ identically, for a rate function
+$w_r$ of the concentration. An elementary mass-action reaction has instead a
+falling factorial---$A+2X\to3X$ carries $m(m-1)/V$, not $V(m/V)^2$---which agrees
+with $Vw_r$ to leading order but differs from it at $O(V^{0})$. Such a difference
+leaves the deterministic limit and the quasipotential $I$ untouched while shifting
+$\varphi$ by a finite amount. Every lattice computation and every expansion below
+uses \eqref{eq:master} as written, so all statements about $\varphi$ are statements
+about the density-dependent chain whose macroscopic rate functions are the
+mass-action ones. Section~\ref{sec:massaction} quantifies what changes under the
+other convention on the family where it matters most, and shows that the
+conclusions of this paper are strengthened rather than weakened by it.
+
+Inserting the WKB ansatz
+\begin{equation}
+\pi(m)=\exp\!\big[-VI(c)+\varphi(c)+O(V^{-1})\big],\qquad c=m/V,
+\label{eq:wkb}
+\end{equation}
+into the stationary form of \eqref{eq:master} and writing
+\begin{equation}
+H(c,p)=\sum_r w_r(c)\big(e^{\nu_r\cdot p}-1\big)
+\label{eq:ham}
+\end{equation}
+for the conjugate Hamiltonian, order $V^{0}$ gives the Hamilton--Jacobi
+equation $H(c,\grad I)=0$, whose relevant solution vanishes together with its
+gradient at each sink. This is the eikonal treatment of the master equation and
+it is old~\cite{Kubo1973,Ludwig1975,Hanggi1984,Dykman1994,EK2009,Gardiner2009};
+$I$ is the nonequilibrium potential of Graham and T\'el, also reached by other
+routes~\cite{Ao2004,GeQian2016}, and the next order in $d>1$, which
+Sec.~\ref{sec:transport} needs, is likewise
+known~\cite{BlackMcKane2011,AssafMeerson2017}. Two derived fields recur:
+\begin{equation}
+b=\grad_pH(c,\grad I),\qquad Q=\grad_p^2H(c,\grad I).
+\label{eq:bQ}
+\end{equation}
+The field $b$ is the instanton velocity, its integral curves the optimal escape
+paths. At a point where $\grad I=0$ one has $b=F$, the deterministic drift, and
+$Q=\sum_rw_r\nu_r\nu_r^{\top}$, the bare diffusion matrix; away from such points
+both are tilted by the factors $e^{\nu_r\cdot\grad I}$.
+
+\subsection{Entropy production and local detailed balance}
+
+The entropy production rate of a chemical network is a sum over
+thermodynamically distinct reaction pairs of current times
+affinity~\cite{Seifert2012,Gaspard2004},
+\begin{equation}
+\sigma=\sum_\rho\big(w^+_\rho-w^-_\rho\big)
+\log\frac{w^+_\rho}{w^-_\rho}\;\ge\;0,
+\label{eq:sigma-def}
+\end{equation}
+each term separately non-negative. Which pairs are ``thermodynamically distinct''
+is a question about the network and not about the observed process, and it is the
+hinge on which Sec.~\ref{sec:gauge} turns; that $\sigma$ so defined can depend on
+modelling choices invisible to the dynamics has been noted
+before~\cite{Puglisi2010}. For this to be the entropy production of a
+physical network rather than a formal expression, the rates must satisfy local
+detailed balance: each reaction exchanges matter with a reservoir at a fixed
+chemical potential, so that for a reaction changing species $s$ by one unit
+\begin{equation}
+\log\frac{w^+_\rho(c)}{w^-_\rho(c)}=\mu_\rho-\log c_s,
+\label{eq:ldb}
+\end{equation}
+with $\mu_\rho$ a constant fixed by the chemostatted fuel of that
+reaction~\cite{RaoEsposito2016,Schnakenberg1976,Esposito2012}. Every network in
+this paper is built as a list of elementary reversible mass-action reactions with
+chemostatted fuels, so that \eqref{eq:ldb} holds by construction; we verify it
+numerically anyway, and in each case the largest violation is at machine
+precision. The reaction list fixes $\sigma$, which is what
+\eqref{eq:sigma-def} needs; it does not by itself fix the finite-$V$ propensities,
+and we take those to be the density-dependent ones of \eqref{eq:master} throughout,
+for the reason and with the consequences set out in Sec.~\ref{sec:massaction}. We will see in Sec.~\ref{sec:notoggle} that this requirement has more
+bite than is generally recognised, and in particular that the standard Hill-type
+genetic switch does \emph{not} satisfy it for any assignment of reservoirs.
+
+Two features of \eqref{eq:sigma-def} matter later. It is a sum over
+\emph{pairs}, whereas the generator of \eqref{eq:master} depends on reactions
+only through the total rate in each jump direction; and it is an intensive
+quantity, a rate per unit volume evaluated at a concentration, whereas an
+occupation is a dimensionless probability. Both distinctions will be doing work.
+
+%=======================================================================
+\section{What the criterion says}
+\label{sec:criterion}
+%=======================================================================
+
+Before testing the claim of Ref.~\cite{Endres2017} it is necessary to be precise
+about which quantity is being compared with which, because the paper contains
+two distinguishable claims and only one of them can be tested.
+
+\subsection{The extensive criterion is circular}
+\label{sec:circular}
+
+The quantity used there to rank the states is not \eqref{eq:sigma-def}. Applying
+a $\delta$-function approximation to the stationary law, Ref.~\cite{Endres2017}
+arrives at an entropy production for state $k$ of the form
+\begin{equation}
+\frac{dS_{i,k}}{dt}=N\,p(x_k^*)\,\Omega\;\frac{ds_{i,k}}{dt},
+\label{eq:extensive}
+\end{equation}
+in which $ds_{i,k}/dt$ is the intensive entropy production evaluated at the
+fixed point $x^*_k$, $\Omega$ is the system size, $N$ a normalisation, and
+$p(x^*_k)$ is precisely the statistical weight whose ordering the criterion is
+supposed to explain. Ordering states by \eqref{eq:extensive} is therefore
+ordering them by $p(x^*_k)\times(\text{a positive number})$. Whenever the two
+intensive factors are comparable the verdict is fixed by the weight itself, and
+the statement ``the state with the larger $dS_{i,k}/dt$ is the occupied one''
+carries no information about entropy production at all. It is a tautology dressed
+as a selection rule.
+
+The same paper supplies the observation that closes the loop. It notes that the
+intensive comparison $ds_{i,1}/dt<ds_{i,2}/dt$ holds \emph{always} for the
+Schl\"ogl model, independently of parameters. A criterion that is
+parameter-independent cannot track a selection that changes with parameters, so
+the intensive reading cannot be right either unless the high-concentration state
+is always the occupied one, which it is not.
+
+This leaves a two-horned situation which we state plainly, since it determines
+what has to be refuted. The extensive reading is circular and therefore empty.
+The intensive reading is a genuine, falsifiable claim: that
+$\sigma$ evaluated at the attractors orders them as their occupations are
+ordered. Section~\ref{sec:schlogl} refutes the intensive reading in closed form
+on the same model, and Sec.~\ref{sec:gauge} refutes it in a way that does not
+depend on the model at all.
+
+\subsection{Weight is peak height there, occupation is basin mass}
+\label{sec:peakmass}
+
+A second issue is quantitative rather than logical, and we flag it because we
+made the same mistake ourselves before measuring carefully. The weight appearing
+in \eqref{eq:extensive} is a point probability: it is the height of the
+stationary law at the fixed point. Equation~(18) of Ref.~\cite{Endres2017} does
+display the curvature $\Phi''$ of the potential at the state, but the
+$\delta$-approximation leading to \eqref{eq:extensive} discards it. The physical
+occupation of an attractor is the mass of its basin, which carries the Gaussian
+volume of the well in addition to the peak height,
+\begin{equation}
+\Plo\;\simeq\;\pi(\clo)\,\big(2\pi/V\big)^{d/2}\sqrt{\det\Sigma_{\rm lo}},
+\label{eq:mass-vs-peak}
+\end{equation}
+with $\Sigma$ the linear-noise covariance at the well. The two orderings can and
+do differ. On the toggle switch of Sec.~\ref{sec:measure} the taller peak sits
+at the high-concentration well while the heavier basin is the low one, so peak
+and mass do not merely differ in size but in \emph{sign} of the log ratio. On
+the two-species network of Sec.~\ref{sec:twospecies} the distinction is even
+cleaner: the basin ratio is independent of $V$ to $1.5\times10^{-2}$ over six
+volumes, as it must be when the wells are this close to equally deep, while the
+peak ratio drifts monotonically with $V$ through $1.2441$, $1.2735$, $1.2976$ at
+$V=90$, $140$, $200$. A quantity that drifts with system size where the
+occupation does not is not an occupation.
+
+We therefore compare $\sigma$ against basin mass throughout, which is the
+comparison favourable to the claim, since it is the physically meaningful one.
+
+%=======================================================================
+\section{A closed-form counter-example on the Schl\"ogl model}
+\label{sec:schlogl}
+%=======================================================================
+
+\subsection{The Schl\"ogl model as an explicit open network}
+\label{sec:schloglcrn}
+
+The Schl\"ogl model~\cite{Schlogl1972} is usually written down as a birth--death
+chain with rates
+\begin{equation}
+W_+(c)=k\big(a c^2+f_0\big),\qquad
+W_-(c)=k\big(c^3+b_0c\big),
+\label{eq:schlogl-rates}
+\end{equation}
+so that $W_+-W_-$ is a cubic with three positive roots in the bistable region.
+Since we intend to compute entropy production, rates are not enough: we need the
+reaction list and the reservoirs, because \eqref{eq:sigma-def} is a sum over
+pairs and \eqref{eq:ldb} must hold. We therefore realise \eqref{eq:schlogl-rates}
+as four reversible elementary mass-action reactions with chemostatted fuels,
+\begin{equation}
+\begin{aligned}
+A+2X&\;\rightleftharpoons\;3X, &\qquad B&\;\rightleftharpoons\;X,
+\end{aligned}
+\label{eq:schlogl-crn}
+\end{equation}
+in which the forward direction of the first pair contributes $k_1a\,c^2$ and its
+backward direction $k_{-1}c^3$, and similarly $k_2b\to k_{-2}c$ for the second.
+Matching to \eqref{eq:schlogl-rates} fixes the four rate constants up to the
+overall scale $k$, and \eqref{eq:ldb} then \emph{determines} the two reservoir
+potentials, $\mu_1=\log(k_1a/k_{-1})$ and $\mu_2=\log(k_2b/k_{-2})$; there is no
+freedom left to adjust and no assumption to check. The largest violation of
+\eqref{eq:ldb} over a grid of concentrations is $8.9\times10^{-16}$.
+
+The point of this construction is not novelty---it is the textbook
+network~\cite{NicolisPrigogine1977}---but that it forecloses the reply that a
+counter-example built by prescribing rate functions is a mathematical artefact
+with no chemistry behind it. Every rate below belongs to a network of elementary
+reversible steps, every affinity is finite, and the entropy production is the
+one a thermodynamicist would compute.
+
+\subsection{The equal-depth family in closed form}
+\label{sec:family}
+
+In one dimension the stationary law of a birth--death chain is a product,
+\begin{equation}
+\pi(n)=\pi(0)\prod_{j=1}^{n}\frac{W_+\!\big((j-1)/V\big)}{W_-\!\big(j/V\big)},
+\label{eq:bd-product}
+\end{equation}
+and applying the Euler--Maclaurin formula to $\log\pi$ separates the two orders
+of \eqref{eq:wkb} exactly:
+\begin{align}
+I(c)&=-\!\int^{c}\!\log\frac{W_+(c')}{W_-(c')}\,dc',\notag\\
+\varphi(c)&=-\tfrac12\log\big[W_+(c)\,W_-(c)\big].
+\label{eq:1d-closed}
+\end{align}
+Thus in one dimension the amplitude is \emph{local and explicit}, which is what
+makes the counter-example closed-form rather than numerical. Both $I$ and
+$\varphi$ are independent of the overall rate scale $k$: $I$ because the ratio
+$W_+/W_-$ is, and $\varphi$ up to an additive constant which cancels from every
+ratio. Selection in this model therefore does not depend on how fast the network
+is driven in total, whereas $\sigma$ scales linearly with $k$. Already this makes
+a proportionality between the two impossible, but it is not yet a refutation of
+an ordering claim, which is what we now give.
+
+Write $r_1<r_2<r_3$ for the three roots of $W_+-W_-$. The two wells are $r_1$ and
+$r_3$ and the saddle is $r_2$. The equal-depth condition
+\begin{equation}
+g:=I(r_1)-I(r_3)=\int_{r_1}^{r_3}\!\log\frac{W_+(c)}{W_-(c)}\,dc=0
+\label{eq:maxwell}
+\end{equation}
+is one equation on the parameters and defines a codimension-one surface in
+parameter space: the nonequilibrium analogue of the Maxwell construction of
+first-order phase transitions~\cite{NicolisLefever1977,VellelaQian2009,GeQian2009}.
+We parametrise
+it by placing $r_2$ at a fraction $\phi$ of the way from $r_1$ to $r_3$ and
+solving \eqref{eq:maxwell} for $r_3$ with $r_1=1$ fixed by the choice of
+concentration unit. This yields a one-parameter family of Maxwell points, five
+members of which we tabulate. One step of this is numerical and we flag it, since
+we call the counter-example closed-form throughout: \eqref{eq:maxwell} is a
+transcendental equation in $r_3$ and is solved by bisection. Everything downstream
+of the roots---$g$, $\sigma$, the amplitude and the occupation ratio---is then
+explicit in them, so the family is properly called semi-analytic, and what is
+closed-form is the counter-example evaluated on it rather than the locating of its
+members. The separation $r_3/r_1$ of the wells covers
+$1.96$ to $81.14$, so the family is not a neighbourhood of a symmetric point but
+covers a wide range of asymmetry. The residual of \eqref{eq:maxwell} is at most
+$6.1\times10^{-16}$ on every member.
+
+At such a point the exponential in \eqref{eq:wkb} cancels identically between the
+two wells and the occupation ratio is given by the amplitude and the Gaussian
+volume alone. Using \eqref{eq:1d-closed},
+\begin{equation}
+\frac{\Plo}{\Phii}
+=\sqrt{\frac{W_+(r_3)W_-(r_3)}{W_+(r_1)W_-(r_1)}}\;
+\sqrt{\frac{|I''(r_3)|^{-1}}{|I''(r_1)|^{-1}}}\;,
+\label{eq:schlogl-occ}
+\end{equation}
+in which the first factor is $e^{\varphi_{\rm lo}-\varphi_{\rm hi}}$ and the
+second the Gaussian volume ratio of \eqref{eq:mass-vs-peak}. Both are explicit
+rational functions of the roots. We check \eqref{eq:schlogl-occ} against the
+Richardson extrapolation of the exact chain \eqref{eq:bd-product} at four volumes
+rather than trusting the derivation. The agreement degrades monotonically as the
+wells approach each other: the relative difference is $2.7\times10^{-8}$,
+$1.0\times10^{-6}$, $2.8\times10^{-5}$, $0.24\%$ and $8.0\%$ on the five members
+in order of decreasing separation, which is the expected behaviour of a two-well
+asymptotic expansion once the barrier between the wells becomes small. It is why the
+last two columns of Table~\ref{tab:schlogl} quote the exact chain rather than the
+closed form; both exceed unity on every member, so the verdict is unaffected.
+
+\subsection{Entropy production names the wrong well, everywhere}
+\label{sec:wrongwell}
+
+Table~\ref{tab:schlogl} and Fig.~\ref{fig:schlogl}(a) give the comparison. Along
+the entire family the intensive entropy production ratio satisfies
+\begin{equation}
+\frac{\slo}{\shi}\;\in\;\big[7.0\times10^{-4},\,0.364\big],
+\qquad\text{always}\;<1,
+\label{eq:schlogl-sigma}
+\end{equation}
+so a maximum-entropy-production rule names the high-concentration well on every
+member, while
+\begin{equation}
+\frac{\Plo}{\Phii}\;\in\;\big[1.68,\,33.6\big],
+\qquad\text{always}\;>1,
+\label{eq:schlogl-occ-range}
+\end{equation}
+so the low-concentration well is in fact the occupied one, by up to a factor of
+$34$. The criterion is wrong on five out of five members, and the two quantities
+move in \emph{opposite} directions as the wells separate: increasing asymmetry
+makes $\sigma$ more confident and more wrong.
+
+\begin{table}[t]
+\caption{The equal-depth family of the Schl\"ogl network
+\eqref{eq:schlogl-crn}. $\phi$ places the saddle between the wells; the roots are
+normalised to $r_1=1$. The depth difference $g$ of \eqref{eq:maxwell} vanishes on
+every row, so the exponential of \eqref{eq:wkb} cancels and the last two columns
+are the whole of the answer. Entropy production prefers the high well on every
+row; the mass is in the low well on every row. Nothing is fitted: both columns
+are closed-form functions of the roots, and the occupation is confirmed against
+the exact chain.}
+\label{tab:schlogl}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$\phi$ & $r_2$ & $r_3$ & $r_3/r_1$ & $\slo/\shi$ & $\Plo/\Phii$ \\
+\colrule
+$0.25$ & $21.036$ & $81.143$ & $81.14$ & $0.000704$ & $33.597$ \\
+$0.30$ & $7.222$  & $21.740$ & $21.74$ & $0.007453$ & $13.367$ \\
+$0.35$ & $3.643$  & $8.553$  & $8.55$  & $0.035907$ & $6.459$  \\
+$0.40$ & $2.177$  & $3.943$  & $3.94$  & $0.123895$ & $3.384$  \\
+$0.45$ & $1.430$  & $1.957$  & $1.96$  & $0.364041$ & $1.679$  \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figs/fig_schlogl.pdf}
+\caption{The counter-example, on the model of Ref.~\cite{Endres2017}.
+\textbf{(a)} Every member of the equal-depth family, against the separation of
+the wells. The exact occupation ratio (circles) is above unity throughout, so the
+low-concentration well holds the mass; the entropy production ratio (squares) is
+below unity throughout, so a maximum-entropy-production rule names the other one.
+The two diverge as the wells separate. \textbf{(b)} One member in detail,
+$\phi=0.30$. The quasipotential has its two minima level to $10^{-15}$, so the
+Arrhenius factor says nothing; the exact stationary law at $V=400$, plotted as a
+density in $\log c$ so that area is probability, is nonetheless lopsided, and the
+entropy production at the two wells differs by two orders of magnitude in the
+wrong direction. The high well is broader and shallower in per-site weight, which
+is exactly the Gaussian volume factor that the $\delta$-approximation of
+Ref.~\cite{Endres2017} discards.}
+\label{fig:schlogl}
+\end{figure*}
+
+The mechanism is worth stating in words, because it explains why the criterion
+looked plausible. Entropy production is a rate: it is large where the traffic is
+large, and in the Schl\"ogl network the traffic at the high-concentration well is
+larger simply because there are more molecules there and the autocatalytic step
+is cubic. Occupation is a probability: at equal depth it is fixed by how
+\emph{wide} and how \emph{cheaply reachable} the well is, and the high well is
+narrower in the relevant sense once the amplitude \eqref{eq:1d-closed} is
+included. The two quantities answer different questions, and there is no reason
+for the answers to agree; on this family they systematically disagree.
+
+\subsection{Why one species cannot be refuted by a gauge}
+\label{sec:1dnogo}
+
+Section~\ref{sec:gauge} will refute the criterion in a much stronger sense, by
+moving $\sigma$ while holding the process fixed. It is worth recording that this
+stronger argument \emph{cannot} be made in one dimension, both because the
+negative result is informative and because it explains why the two-species
+construction of Sec.~\ref{sec:twospecies} is necessary.
+
+Splitting the reactions of \eqref{eq:schlogl-crn} among additional fuels leaves
+the generator untouched (Sec.~\ref{sec:thermogauge}) and changes $\sigma$. On the
+Schl\"ogl family the reachable interval of $\slo/\shi$ is
+$[1.4\times10^{-3},7.3\times10^{-2}]$, which does not contain unity: the gauge
+can make the criterion more wrong but not ambiguous. The reason is structural.
+After splitting, the affinity of each pathway depends on the state only through
+$\log c$, by \eqref{eq:ldb}, and in a single-species network both wells lie on the
+\emph{same side} of each channel's equilibrium concentration---explicitly,
+$S_3/S_2<r_1$ and $S_1>r_3$ for the channel equilibria $S_i$. No channel can
+therefore be close to equilibrium at one well and far from it at the other, which
+is what reversing the ordering requires. A one-dimensional refutation must
+proceed by getting the answer \emph{wrong}, as in Sec.~\ref{sec:wrongwell}, and
+cannot proceed by making the question ill posed.
+
+The way out is to use two species whose wells are ordered \emph{oppositely} in
+the two coordinates, so that loading the thermodynamic asymmetry onto one species
+or onto the other ranks the wells in opposite senses. That is the network built in
+Sec.~\ref{sec:twospecies}.
+
+\subsection{The other propensity convention, and why it does not help the criterion}
+\label{sec:massaction}
+
+The chain used above is the density-dependent one of \eqref{eq:master}. Since the
+reactions of \eqref{eq:schlogl-crn} are elementary, the stochastic mass-action
+propensities of the same network are the falling factorials
+\begin{equation}
+R^{+}(m)=F_0V+F_2\frac{m(m-1)}{V},\qquad
+R^{-}(m)=B_0m+B_2\frac{m(m-1)(m-2)}{V^{2}},
+\label{eq:massaction-prop}
+\end{equation}
+and it is worth being precise about what changes, because the answer is not
+``nothing'' and is also not ``the conclusion''.
+
+Expanding $\log[R^{+}(m-1)/R^{-}(m)]$ in $1/V$ reproduces
+$\log[W^{+}/W^{-}]$ at leading order, so $I$, the deterministic limit, the Maxwell
+condition and therefore the exact degeneracy of the family are untouched; so is
+$\sigma$, which is evaluated from the macroscopic rates at the fixed points. What
+survives is an $O(1/V)$ term summed over $O(V)$ lattice steps, that is a finite
+shift of $\varphi$. Carrying it out,
+\begin{equation}
+\Delta\varphi=\int_{r_1}^{r_3}\!\Big[\frac{F_2c}{W^{+}(c)}
+-\frac{3B_2c^{2}}{W^{-}(c)}\Big]dc,
+\label{eq:massaction-shift}
+\end{equation}
+and because $r_1$ and $r_3$ are fixed points, where $W^{+}=W^{-}\equiv W$, the two
+logarithms collapse and \eqref{eq:massaction-shift} evaluates in closed form to
+\begin{equation}
+\Delta\varphi=\tfrac32\log\frac{r_3}{r_1}-\log\frac{W(r_3)}{W(r_1)}.
+\label{eq:massaction-closed}
+\end{equation}
+The occupation ratio under \eqref{eq:massaction-prop} is thus
+\eqref{eq:schlogl-occ} multiplied by $e^{\Delta\varphi}$. We verify
+\eqref{eq:massaction-closed} against \eqref{eq:massaction-shift} by quadrature to
+a relative $10^{-14}$, and both against exact chains built from
+\eqref{eq:massaction-prop}, on all five members.
+
+Numerically, the five occupation ratios $33.597$, $13.367$, $6.459$, $3.375$ and
+$1.826$ of Table~\ref{tab:schlogl} become $65.267$, $17.694$, $7.192$, $3.480$ and
+$1.832$; the displacement coefficients of Table~\ref{tab:shift} become $0.15678$,
+$0.31324$ and $0.53569$. Every ratio moves \emph{away} from unity, most strongly on
+the deepest-barrier member, where it nearly doubles. Since $\slo/\shi$ is unchanged
+and remains below unity throughout, the criterion is wrong on this network under
+either convention, and wrong by a wider margin under the mass-action one. We
+therefore quote the density-dependent chain in the tables, as the more
+conservative of the two.
+
+The conclusion we draw from \eqref{eq:massaction-closed} is not about the Schl\"ogl
+model. It is that the escape prefactor is not a functional of the macroscopic rate
+functions alone: two processes with identical deterministic limits, identical
+quasipotentials and identical entropy production have occupation ratios differing
+by a factor of two. ``The prefactor of a reaction network'' is therefore only well
+posed once the mesoscopic model is fixed, and not merely its scaling limit---a
+caveat that applies to the prediction of Sec.~\ref{sec:predict} as much as to
+anything here, and one we state again among the limitations.
+
+%=======================================================================
+\section{A positive corollary: the transition point is displaced}
+\label{sec:shift}
+%=======================================================================
+
+The refutation of Sec.~\ref{sec:schlogl} rests on a fact with a consequence
+independent of any selection principle, and we develop it here because a negative
+result is more convincing when the same mechanism yields a prediction.
+
+Equal depth is not equal occupation. If $R:=\Plo/\Phii\neq1$ at a Maxwell point,
+then the Maxwell point is \emph{not} where the first-order transition happens.
+Sweep a driving parameter $\varepsilon$ through the equal-depth surface---we scale
+the coefficient of $c^2$ in $W_+$ by $(1+\varepsilon)$, which is exactly the
+parameter $b$ swept in Ref.~\cite{Endres2017}, keeping the other three
+coefficients fixed. Then
+\begin{equation}
+\log\frac{\Plo}{\Phii}=-V g(\varepsilon)+\log R+O(V^{-1}),
+\label{eq:shift-expansion}
+\end{equation}
+and the transition, defined by equal occupation rather than by equal depth, sits
+at the root $\varepsilon_c$ of the right-hand side:
+\begin{equation}
+\boxed{\;\varepsilon_c=\frac{\log R}{V\,g'(0)}+O(V^{-2}).\;}
+\label{eq:shift}
+\end{equation}
+Both $R$ and $g'(0)$ are computed from the rate functions in closed form by
+\eqref{eq:1d-closed} and \eqref{eq:schlogl-occ}; no distribution enters the
+prediction.
+
+Table~\ref{tab:shift} tests \eqref{eq:shift} against exact chains. For each of
+three members we locate $\varepsilon_c$ by bisection on the exact stationary law
+at four volumes from $V=400$ to $3200$, form $V\varepsilon_c$, and extrapolate in
+$1/V$. The extrapolated coefficients agree with the closed-form prediction to
+between $1.5\times10^{-8}$ and $6.9\times10^{-7}$ in relative terms---that is, to
+seven or eight significant figures, with nothing fitted but the Richardson
+intercept.
+
+\begin{table}[t]
+\caption{The displacement \eqref{eq:shift} of the first-order transition from the
+equal-depth point, on three members of the Schl\"ogl family. For each member the
+transition is located on the exact chain at four volumes; $V\varepsilon_c$ is then
+extrapolated in $1/V$ and compared with $\log R/g'(0)$, computed from the rates
+alone. The last column is the relative discrepancy.}
+\label{tab:shift}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$\phi$ & $g'(0)$ & $R$ & $\log R/g'(0)$ & rel.\ error \\
+\colrule
+$0.30$ & $18.32690$ & $13.36719$ & $0.141475$ & $1.5\times10^{-8}$ \\
+$0.35$ & $6.29850$  & $6.45896$  & $0.296176$ & $4.6\times10^{-8}$ \\
+$0.40$ & $2.32762$  & $3.37541$  & $0.522643$ & $6.9\times10^{-7}$ \\
+\colrule
+\multicolumn{5}{l}{$V\varepsilon_c$ on the chain, $\phi=0.35$:}\\
+\multicolumn{5}{l}{\quad $V=400$: $0.2962572$\qquad $V=800$: $0.2962167$}\\
+\multicolumn{5}{l}{\quad $V=1600$: $0.2961965$\qquad $V=3200$: $0.2961864$}\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Two ways of stating the same result are worth separating, because the second is
+the more striking.
+
+The first is that the transition is displaced by $O(V^{-1})$ from the point
+predicted by the equal-depth construction. This is a finite-size correction to the
+nonequilibrium Maxwell construction~\cite{VellelaQian2009,GeQian2009}, and it is
+computable rather than merely bounded.
+
+The second is obtained by reading \eqref{eq:shift-expansion} at
+$\varepsilon=\varepsilon_c$: at the true transition the two wells are
+\emph{not} equally deep. Their depth difference is
+\begin{equation}
+g(\varepsilon_c)=\frac{\log R}{V}+O(V^{-2}),
+\label{eq:depth-at-transition}
+\end{equation}
+so the exponential must be detuned by exactly the amount needed to pay for the
+prefactor. The last column of the chain data in Table~\ref{tab:shift} confirms
+this: $V g(\varepsilon_c)/\log R$ equals $1$ to better than one part in $10^{2}$
+at $V=400$ and improves as $V^{-1}$, which is the expected residue. A first-order
+transition in a driven bistable system is thus \emph{not} located where the
+quasipotential is level, and the offset is a prefactor effect. Whatever one thinks
+of extremum principles, this is a statement about the phase diagram that a purely
+exponential asymptotics cannot make.
+
+%=======================================================================
+\section{Entropy production is not a function of the process}
+\label{sec:gauge}
+%=======================================================================
+
+The counter-example of Sec.~\ref{sec:schlogl} shows that the criterion gives the
+wrong answer on the model for which it was proposed. This section makes a stronger
+statement, which does not depend on a model: the quantity being extremised is not
+determined by the stochastic process whose behaviour it is supposed to predict.
+Two attractors can be compared by $\sigma$ only after a physical network has been
+chosen, and different networks generating the \emph{same} process order them
+differently.
+
+\subsection{The thermodynamic gauge}
+\label{sec:thermogauge}
+
+Reactions sharing a stoichiometric vector enter the generator of
+\eqref{eq:master} only through their sum. The quasipotential, the amplitude and
+therefore the selected attractor depend on the total rate in each jump direction
+alone. Entropy production does not, being a sum over thermodynamically distinct
+pairs, \eqref{eq:sigma-def}.
+
+This leaves an exact freedom. Divide each net reaction $\rho$ into two pathways,
+carrying fractions $\theta$ of its forward rate and $\psi$ of its backward rate,
+the remainders going to the second pathway. Each pathway is again an elementary
+reversible mass-action reaction; assigning them distinct chemostatted fuels makes
+them thermodynamically distinct while satisfying \eqref{eq:ldb} individually, and
+the totals in each direction are preserved identically, so the generator does not
+change by a single entry. Meanwhile, at a fixed point of the deterministic flow,
+where the common one-way rate in the relevant direction is $R_\rho$, the entropy
+production of the split pair is
+\begin{equation}
+\sigma_\rho=R_\rho\,(\theta-\psi)
+\log\!\Big[\frac{\theta(1-\psi)}{\psi(1-\theta)}\Big]\;\ge\;0,
+\label{eq:sigma-split}
+\end{equation}
+which vanishes when $\theta=\psi$ and grows without bound as $\psi\to0$. The
+freedom is thus a genuine gauge freedom on the thermodynamics with no counterpart
+in the dynamics. That $\sigma$ depends on the physical network and its reservoirs
+and not only on the observed process is not itself new---it is the standard
+observation underlying the thermodynamics of coarse
+graining~\cite{Esposito2012,RaoEsposito2018,Bo2017}, and the range of dissipation
+compatible with fixed visible statistics has been quantified as a matter of
+inference~\cite{Bisker2017,vanderMeer2022}. What is new is the use we
+make of it: those works ask how much dissipation hidden degrees of freedom may
+carry, whereas here the ambiguity is turned against a selection rule. A principle
+formulated in terms of $\sigma$ inherits an arbitrariness that the phenomenon it
+predicts does not have, and therefore cannot be a principle.
+
+The cost of the freedom is dissipation, and it is bounded, which matters for
+whether the construction is physically relevant or a limiting fiction. The cycle
+affinity generated by the split is
+$\mathcal{A}=\log[\theta(1-\psi)/(\psi(1-\theta))]$, and we will quote it in units
+of $k_BT$ for every construction below. The relevant question is not whether the
+freedom exists---\eqref{eq:sigma-split} settles that---but whether the verdict of
+the criterion can be reversed at a cost a cell could pay. It can: the numbers
+below are a few $k_BT$, a fraction of one ATP hydrolysis.
+
+\subsection{Why the genetic toggle switch cannot be used}
+\label{sec:notoggle}
+
+The natural two-species testbed is the genetic toggle switch, two mutually
+repressing genes with Hill kinetics,
+\begin{equation}
+\begin{aligned}
+w_{+x}&=\frac{a_1}{1+y^\beta}, &\quad w_{-x}&=x,\\
+w_{+y}&=\frac{a_2}{1+x^\gamma}, &\quad w_{-y}&=y,
+\end{aligned}
+\label{eq:toggle}
+\end{equation}
+and we use it in Secs.~\ref{sec:measure}--\ref{sec:predict} for the measurement of
+the amplitude, where only the generator matters. It \emph{cannot} be used for the
+present argument, and the reason is a result in its own right which we state
+because a good deal of the literature computes entropy production for rate laws of
+this type.
+
+\begin{quote}
+\emph{The rate law \eqref{eq:toggle} admits no realisation as a mass-action
+reaction network satisfying local detailed balance, for any assignment of
+chemostatted reservoirs.}
+\end{quote}
+
+By \eqref{eq:ldb}, a reaction changing $X$ by one unit must have
+$\log(w^+/w^-)=\mu_\rho-\log x$, so the ratio of its two directions may depend on
+the internal state through $\log x$ and through nothing else. A repressor acting by
+occupying a promoter is a \emph{catalyst}: it multiplies the forward and backward
+rates of the step it modulates by the same factor, which therefore cancels from
+the ratio. There is consequently no way to place the factor $1/(1+y^\beta)$ in the
+birth rate of $X$ while leaving the death rate proportional to $x$ alone. Hill
+birth with linear death is the infinitely driven limit of a real network, in which
+one direction of each modulated step has been sent to zero; asking for its entropy
+production is asking for the finite part of an infinity.
+
+This is not a technicality about our construction. It means that entropy
+production for effective Hill-type gene-regulatory rate laws is not the entropy
+production of any network, and any selection criterion evaluated on such a law is
+evaluating a quantity that does not exist thermodynamically. We therefore
+\emph{construct} a two-species network from a reaction list, and accept whatever
+drift it produces.
+
+\subsection{An explicit two-species network with degenerate wells}
+\label{sec:twospecies}
+
+Take six reversible elementary mass-action reactions, three moving each species,
+with all fuels chemostatted:
+\begin{equation}
+\begin{aligned}
+A+2X&\rightleftharpoons3X, & A'+2Y&\rightleftharpoons3Y,\\
+B&\rightleftharpoons X,    & B'&\rightleftharpoons Y,\\
+C+Y&\rightleftharpoons X+Y,& C'+X&\rightleftharpoons Y+X.
+\end{aligned}
+\label{eq:twospecies-crn}
+\end{equation}
+Mutual repression is carried by the last pair, in which each species accelerates
+the other's removal. This is an ordinary bimolecular reaction and needs no
+promoter, which is precisely how the obstruction of Sec.~\ref{sec:notoggle} is
+evaded: the catalytic species appears on both sides of the reaction, so it
+multiplies both directions and drops out of the affinity, exactly as
+\eqref{eq:ldb} requires, while still entering the \emph{rates} and hence the
+drift. Local detailed balance holds for any positive rate constants; we verify it
+both for our constants and for randomly drawn ones, with the largest violation
+$8.9\times10^{-16}$.
+
+The constants (Appendix~\ref{app:constants}) were chosen by minimising the
+affinity $\mathcal{A}^\ast$ needed to move the verdict of $\sigma$ from one well
+to the other, subject to the wells lying off the axes inside a small box, a saddle
+shallow enough that $V\Delta I$ stays within reach of an exact sparse solve, and
+well curvatures mild enough to integrate. Hand-chosen constants gave
+$\mathcal{A}^\ast=72\,k_BT$; the constrained optimisation gave $1.77\,k_BT$. The
+constraints made the reversal \emph{cheaper}, because they simultaneously reduced
+the baseline asymmetry of $\sigma$.
+
+The network is bistable and genuinely non-gradient: the antisymmetric part of the
+drift Jacobian is nonzero at both wells, so $I$ is not a potential and the
+comparison is not a disguised equilibrium one. Crucially, the two wells are
+ordered \emph{oppositely} in the two coordinates---$x$ larger at one, $y$ larger
+at the other, each by more than a factor of two---which is the ingredient
+Sec.~\ref{sec:1dnogo} showed one species cannot supply.
+
+We then tune the network towards degeneracy, and we say at the outset how well
+that can be certified here, because the answer is: not nearly as well as on the
+Schl\"ogl family, where the depth difference is an explicit integral, and not
+well enough to call it exact. Screening all twelve rate constants for their effect
+on the depth difference $g$ singles out the forward constant of the $Y$
+autocatalysis, with $dg/d\log k=-0.40$; the obvious candidate, the plain supply
+$B\rightleftharpoons X$, is forty times weaker and drives the network out of the
+bistable region before $g$ reaches zero. Bisecting on that one constant against a
+two-point fit of $\log(\Plo/\Phii)=-Vg+k$ at $V=90$ and $140$ appears to give
+$g=2.8\times10^{-11}$. It does not. Two points and two parameters is an exactly
+determined system, so the fitted $g$ is nothing but the two-point slope, and the
+lattice ratio is not monotone in $V$: over $V\in[70,200]$ it falls to a minimum
+near $V=110$ and rises again, the leading subasymptotic correction being large in
+this window. The bisection had found the pair of volumes lying symmetrically about
+that minimum. Fitting $-Vg+k+m/V$ over six volumes instead gives
+$g=-3.7\times10^{-4}$ with $m=+4.4$, and the implied two-point bias
+$m/(V_1V_2)=+3.5\times10^{-4}$ accounts for the cancellation exactly.
+
+Adding terms does not settle it either: over the same window $g=0$ with three
+subleading powers fits as well (rms $1.4\times10^{-4}$) as any model carrying a
+depth term (rms $1.7$ to $2.4\times10^{-4}$), so this window cannot separate the
+depth from the corrections. We therefore claim only
+\begin{equation}
+|g|<4\times10^{-4},
+\label{eq:2s-degenerate}
+\end{equation}
+with wells at $(0.4131,2.2709)$ and $(0.9103,0.7545)$ and saddle at
+$(0.7740,1.3724)$, so that at the largest volume used the depth term is at most
+$5\%$ of the gap it would have to explain. Solving $H(c,\grad I)=0$ directly does
+no better on this network: the upper branch converges to a barrier of $0.00409$
+but the lower one does not converge in polynomial degree and is negative at degree
+seven, which a barrier cannot be. The barriers here are $0.004$ against the toggle
+switch's $0.056$, and a saddle that shallow lies close to a fold, which is
+precisely what defeats a polynomial representation of $I$ across a whole basin.
+Shallow barriers were the deliberate price of a barrier an exact lattice solve at
+$V\approx100$ can resolve.
+
+None of this weakens the argument, because degeneracy is not load-bearing in
+\emph{this} argument, and it is worth being explicit about where it is. The gauge
+below leaves the generator unchanged entry by entry, so the members being compared
+share every property of the two wells, their depths included; the comparison is
+between two decompositions of one process, not between two processes that happen
+to have equal barriers. Degeneracy here only removes a distraction. It is
+load-bearing, and secure, in the Schl\"ogl family of Sec.~\ref{sec:schlogl},
+where it is analytic; in the circulation gauge of Sec.~\ref{sec:circulation},
+where the base potential is symmetric by construction; and on the toggle switch
+of Sec.~\ref{sec:measure}, where it rests on seven volumes with error bars and an
+independent quasipotential cross-check.
+
+The occupation is measured by solving the stationary master equation exactly on
+lattices of $3.1\times10^4$ to $2.5\times10^5$ states at six volumes from $V=70$
+to $200$, with basins assigned by integrating the drift. The result is
+\begin{equation}
+\frac{\Plo}{\Phii}=4.453,
+\label{eq:2s-occupation}
+\end{equation}
+varying only between $4.443$ and $4.510$ across the six volumes, a spread of
+$1.5\times10^{-2}$ in the logarithm, with at most $9.9\times10^{-6}$ of the mass
+on the lattice boundary and $10^{-15}$ of it unassignable. As noted in
+Sec.~\ref{sec:peakmass}, the peak ratio over the same volumes drifts
+monotonically, which is the sharpest available demonstration that peak height is
+not occupation.
+
+Now apply the gauge. Loading the asymmetry onto the three $X$ reactions makes the
+split contribution to $\sigma$ a function of $x$; loading it onto the three $Y$
+reactions makes it a function of $y$; and because the wells are ordered oppositely
+in $x$ and $y$, the two choices rank the wells oppositely. Sweeping the loading
+gives
+\begin{equation}
+\frac{\slo}{\shi}\;\in\;[0.666,\,3.935],
+\label{eq:2s-interval}
+\end{equation}
+an interval straddling unity, attained at a cycle affinity of $15.7\,k_BT$ at the
+extremes and crossing unity at $8.23\,k_BT$. Throughout the family the four jump
+rates agree with the unsplit network to $1.1\times10^{-13}$, the assembled lattice
+generator agrees entry by entry to one part in $10^{12}$, and local detailed
+balance holds to $1.8\times10^{-15}$.
+
+The conclusion is immediate and does not depend on any asymptotic expansion, any
+fitted quantity, or the WKB ansatz. On a family of explicit open chemical networks
+generating one and the same Markov process, with an occupation ratio fixed at
+$4.453$ on every member, the entropy production at the attractors can be made to
+name either attractor, at a cost of a few $k_BT$. A rule reading ``the attractor
+with the larger entropy production is selected''~\cite{Endres2017} therefore
+returns opposite answers on two decompositions of the same process, and so does
+the rule with ``smaller''.
+
+It is worth being precise about what this does and does not show, because the
+unsplit network is not itself a counter-example. On that network---the minimal
+one, the one a modeller would actually write down---the ratio is
+$\slo/\shi=1.6074$, so the criterion names the low well, and the low well is in
+fact the more occupied one. Taken alone, that network is a point in the
+criterion's favour. The refutation is not that the criterion fails on some
+particular network; it is that the criterion is not asking a question about the
+process. Present the same process as a slightly less minimal but equally
+legitimate network and it is assigned an entropy production that names the other
+well, while every rate, every generator entry and the occupation itself are
+untouched. Whatever such a rule tracks, it is a property of the description
+chosen, not of the dynamics described. This is the sense in which our result is
+stronger than a counter-example and also weaker: we do not exhibit a physical
+system on which the criterion fails, we show that the criterion's input is not
+determined by the physics.
+
+The argument disposes of the path-wise variants too. The decomposition changes
+$\sigma$ at \emph{every} state, including along the instanton, so no functional of
+$\sigma$---time-integrated, path-averaged, or optimised---can be predicting a
+dynamical outcome that the generator already fixes.
+
+\subsection{The circulation gauge: local data cannot decide either}
+\label{sec:circulation}
+
+The gauge of Sec.~\ref{sec:thermogauge} concerns entropy production specifically.
+A second construction disposes of local criteria as a class, and it also supplies
+the measurement of the prefactor that Sec.~\ref{sec:predict} predicts.
+
+The Hamilton--Jacobi equation $H(c,\grad I)=0$ is a \emph{single} scalar
+constraint on the collection of rate functions, so in $d=2$ with jumps
+$\pm e_1,\pm e_2$ there is freedom to change the rates while keeping $I$. Write
+$\delta_iI$ for the lattice increment of $I$ in direction $i$. The reversible
+solution balances each direction separately; instead let the two directions fail
+to balance individually and cancel against each other,
+\begin{equation}
+\begin{aligned}
+w_{+1}&=u_1, &\;\; w_{-1}&=u_1e^{\delta_1I}+\lambda\big(e^{-\delta_2I}-1\big),\\
+w_{+2}&=u_2, &\;\; w_{-2}&=u_2e^{\delta_2I}-\lambda\big(e^{-\delta_1I}-1\big).
+\end{aligned}
+\label{eq:gauge}
+\end{equation}
+Direction $1$ contributes $\lambda(e^{-\delta_2I}-1)(e^{-\delta_1I}-1)$ to $H$ and
+direction $2$ contributes minus the same, so $H(c,\grad I)=0$ holds with the
+\emph{same} $I$ for every scalar field $\lambda(c)$ keeping the rates positive.
+We verify this to $3\times10^{-16}$. Barriers, Arrhenius exponents and Hessians of
+$I$ are therefore common to the whole family, and at a critical point of $I$ both
+corrections vanish, so the fixed points are common too.
+
+Two consequences follow. Because the family shares one $I$, ratios of escape
+times cancel the exponential identically, $T_\lambda/T_0=A_0/A_\lambda$, which is
+what makes the prefactor measurable without ever computing a barrier. And on a
+member tuned so that the two wells are exactly equally deep---barriers $0.0324$
+and $0.0324$---the occupation ratio moves by up to $48\%$ as $\lambda$ runs from
+$0$ to $0.4$, while the depths do not move at all
+[Fig.~\ref{fig:gauge}(a)].
+
+It must be said precisely what is and is not invariant here, because the natural
+objection is that circulation changes the local dynamics. It does: $\lambda$
+enters the off-diagonal entries of the drift Jacobian, giving each well a
+vorticity $-\lambda\Tr\Hess I$. The invariance the argument requires is a
+different one, and it is exact. A selection rule compares two attractors, so what
+must be indistinguishable is the \emph{pair}. On this family it is. At every fixed
+$\lambda$ the two wells agree in drift, in drift Jacobian and hence in both
+eigenvalues and in vorticity, in the diffusion matrix $Q$, in $\Hess I$, and in
+all four rates and their first derivatives, to $3\times10^{-10}$; they first
+differ in the third derivative of $I$. The linear-noise covariance solving
+$\mathrm{D}F\,\Sigma+\Sigma\,\mathrm{D}F^{\!\top}+Q=0$ equals $(\Hess I)^{-1}$ at
+both wells for every $\lambda$, despite $\mathrm{D}F$ depending on $\lambda$, so
+the local Gaussian term of \eqref{eq:split} below vanishes identically---
+$3.8\times10^{-11}$ as measured. The entire $48\%$ asymmetry is nonlocal.
+
+This is the sharp form of the statement that selection is not a local matter. Two
+attractors can agree in every local invariant through second order and still be
+occupied unequally by a factor of one and a half. No criterion built from data at
+the attractors---entropy production, curvature, vorticity, eigenvalues, or any
+function of these---can be correct, because there is a pair of attractors on which
+all such data agree and the occupations do not.
+
+Finally, an objection specific to this family: the macroscopic entropy production
+vanishes at both wells here, so one might argue that the construction addresses
+only the case $\sigma=0$. Adding reactions to repair this does not work, and the
+reason is instructive. The functions $p\mapsto e^{\nu\cdot p}$ for distinct
+$\nu$ are linearly independent, so \eqref{eq:ham} fixes the total rate in each
+jump direction: given $I$, the rates of \eqref{eq:gauge} are rigid and no
+redistribution among them is available. This is exactly why the thermodynamic
+gauge of Secs.~\ref{sec:thermogauge}--\ref{sec:twospecies} is needed as a separate
+construction, and why it is built on a network whose $\sigma$ is large at both
+wells rather than on this family. The two constructions are complementary: the
+circulation gauge holds $I$ and all local data fixed and moves the occupation; the
+thermodynamic gauge holds the entire process fixed and moves $\sigma$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figs/fig_gauge.pdf}
+\caption{The two gauge constructions. \textbf{(a)} A family of jump processes
+sharing one exact quasipotential, Eq.~\eqref{eq:gauge}. Barriers, fixed points,
+Hessians, both Jacobian eigenvalues and the vorticity are identical at the two
+wells for every circulation $\lambda$, yet the occupation asymmetry between two
+exactly equally deep wells grows to $48\%$; the lattice mass ratio, the lattice
+amplitude difference, and the value predicted from the rates alone all coincide.
+Since the local Gaussian term vanishes identically here, the whole effect is
+nonlocal. \textbf{(b)} A family in which the Markov generator is unchanged and
+only the decomposition of net rates into thermodynamically distinct pathways
+varies, Eq.~\eqref{eq:sigma-split}. The entropy production ratio at the two
+attractors sweeps an interval straddling equality, so a maximum-entropy-production
+rule selects opposite wells on rows that are the same process, while the actual
+selection never moves.}
+\label{fig:gauge}
+\end{figure*}
+
+%=======================================================================
+\section{The path criterion inherits both defects}
+\label{sec:path}
+%=======================================================================
+
+The criterion of Ref.~\cite{Endres2017} has already been narrowed once, by its own
+author. Cook and Endres~\cite{CookEndres2020} report that ``the entropy production
+at steady state plays no role, but the entropy production during switching is
+key'', and propose in its place a rule built on the entropy production accumulated
+along the switching path, defined as the difference between the
+Freidlin--Wentzell actions of the forward and time-reversed trajectories. Since
+that is a retreat from exactly the quantity Secs.~\ref{sec:criterion}
+and~\ref{sec:schlogl} dispose of, we must ask whether the replacement escapes the
+same two objections. It does not: its finite part is circular for the same reason
+the extensive criterion was, and the part that is not circular is not a function of
+the process.
+
+\subsection{The finite part is an identity}
+
+Take a birth--death chain with a single reversible reaction, rates $W^{\pm}(c)$.
+Two facts are needed, and they have different origins, which matters for what the
+identity below does and does not assume. The first is dynamical: the
+Hamiltonian of a one-step chain is
+$H(c,p)=W^{+}(e^{p}-1)+W^{-}(e^{-p}-1)$, and in $e^{p}$ this is a quadratic with
+roots $e^{p}=1$ and $e^{p}=W^{-}/W^{+}$, so the nontrivial branch of
+$H(c,I')=0$ gives
+\begin{equation}
+\log\frac{W^{+}(c)}{W^{-}(c)}=-I'(c)
+\label{eq:onestep-branch}
+\end{equation}
+identically. This is a property of the one-step structure, not a thermodynamic
+input: it holds whatever the rates mean. The second fact is thermodynamic, and it
+is where \eqref{eq:ldb} enters: the medium entropy production of a channel is its
+current times its own affinity, and with one channel that affinity is
+$\log(W^{+}/W^{-})$. It is the combination of the two that makes the criterion
+circular here, and neither alone would.
+
+Along the instanton the momentum is $p=I'$, so by \eqref{eq:onestep-branch} the
+tilted rates
+$W^{+}e^{p}$ and $W^{-}e^{-p}$ are the original pair exchanged; the velocity is
+therefore $b=W^{-}-W^{+}$, the dissipating current is $W^{-}-W^{+}$ as well, and
+each channel still dissipates against its own untilted affinity
+$\log(W^{+}/W^{-})$. The medium entropy production accumulated on the way from a
+well to the saddle is then
+\begin{align}
+\int\!\big(W^{-}-W^{+}\big)\log\frac{W^{+}}{W^{-}}\,\frac{dc}{b}
+&=\int\!\log\frac{W^{+}}{W^{-}}\,dc\notag\\
+&=-\!\int\! I'(c)\,dc\;=\;-\Delta I .
+\label{eq:path-tautology}
+\end{align}
+The path entropy production is thus \emph{identically} minus the barrier, the sign
+being the one of Ref.~\cite{CookEndres2020}, in which the quantity is the forward
+action less the time-reversed one and so is negative for a rare uphill excursion.
+We confirm \eqref{eq:path-tautology} by quadrature to a relative $6\times10^{-12}$
+on all ten legs of the five members of the equal-depth family of
+Sec.~\ref{sec:family}. On such a chain the proposed
+criterion therefore carries no information beyond the quasipotential, which is the
+same circularity diagnosed in Sec.~\ref{sec:circular}, transplanted from the
+state to the path.
+
+One thing this does not do is settle the case of the network of
+Sec.~\ref{sec:schlogl}, and we are explicit about the gap because it is the next
+subsection's subject. A single elementary reversible reaction cannot produce a
+cubic drift with three roots, so the bistable realisation necessarily has several
+thermodynamically distinct channels, and for those the quantity appearing in
+\eqref{eq:path-tautology} is not the physical medium entropy production but a
+one-channel surrogate built from the totals. The physical, channel-resolved
+quantity behaves worse rather than better, as we show next: it does not merely fail
+to add information, it fails to converge.
+
+The Langevin form actually used in Ref.~\cite{CookEndres2020} is an approximation
+to \eqref{eq:path-tautology}, and it is a good one only for shallow barriers. On the
+escape from the lower well its relative error against \eqref{eq:path-tautology} is
+$2.8\times10^{-2}$, $5.7\times10^{-3}$, $8.6\times10^{-4}$, $6.5\times10^{-5}$ and
+$8.7\times10^{-7}$ as the barrier falls from $7.772$ to $1.08\times10^{-3}$
+[Fig.~\ref{fig:path}(c)], and on the escape from the upper well it is smaller at
+every member. The error is thus monotone in barrier height and worst exactly in the
+large-barrier regime where a selection criterion is supposed to operate.
+
+\subsection{The remainder diverges, and the divergence is the retired quantity}
+
+With more than one channel the identity fails, and it fails by diverging. At a
+fixed point the \emph{total} forward and backward rates balance, so $p=0$ there and
+the action collects nothing from the infinite time the path spends near it. The
+\emph{individual} channels, however, do not balance, and the medium entropy
+production keeps accruing at the rate
+\begin{equation}
+\sigma(c^{\ast})=\sum_r\big(w^{+}_r-w^{-}_r\big)
+\log\frac{w^{+}_r}{w^{-}_r}\;>\;0,
+\label{eq:sigma-at-fixed-point}
+\end{equation}
+which is precisely the steady-state entropy production of Ref.~\cite{Endres2017}.
+Because $b$ vanishes linearly at $c^{\ast}$, the path entropy production diverges
+logarithmically at each end of the instanton, with coefficient
+$\sigma(c^{\ast})/|b'(c^{\ast})|$. Fitting the divergence against the endpoint
+cutoff reproduces the sum of that coefficient over the two endpoints to a relative
+$1.5\times10^{-4}$ to $2.4\times10^{-3}$ on all five members.
+
+The divergent part dominates completely. On the $\phi=0.30$ member at
+cutoff $10^{-3}$ the path entropy production is $+298.8$ against a barrier of
+$1.164$. So the quantity retired in Ref.~\cite{CookEndres2020} reappears as the
+divergent part of the quantity that replaces it, and the Langevin form discards it
+silently.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_path.pdf}
+\caption{The path formulation of the criterion, on the equal-depth family.
+\textbf{(a)} On the $\phi=0.30$ member, redividing the reactions among
+chemostatted fuels moves the coefficient of the logarithmic divergence of the path
+entropy production by a factor of $13.2$, at a cycle affinity cost of up to
+$13.8\,k_BT$. The generator is unchanged entry by entry and local detailed balance
+holds to $3.6\times10^{-15}$: the barrier and the Langevin form of the path entropy
+production (horizontal lines) are fixed to machine precision across every point
+plotted. \textbf{(b)} In two dimensions the same freedom reverses the verdict, and
+does so for the steady-state and the path version of the criterion alike---both
+ratios sweep intervals straddling unity while the occupation stays at $4.45$ to
+$1$. \textbf{(c)} The Langevin form against the exact result
+\eqref{eq:path-tautology}, which on a single-channel chain equals minus the barrier
+identically. Its error grows monotonically with barrier height, so the
+approximation is worst in the regime where the criterion is meant to apply.}
+\label{fig:path}
+\end{figure*}
+
+\subsection{The divergence is a gauge choice}
+
+The divergent part is not a function of the process, and the gauge of
+Sec.~\ref{sec:thermogauge} shows it [Fig.~\ref{fig:path}(a)]. Splitting each reversible reaction into two
+channels of the same stoichiometry leaves every jump rate, and hence the generator,
+unchanged entry by entry; but it changes the channel decomposition that
+\eqref{eq:sigma-at-fixed-point} sums over. On the $\phi=0.30$ member the
+divergence coefficient sweeps
+\begin{equation}
+\sigma(c^{\ast})/|b'(c^{\ast})|\;\in\;[0.801,\,10.600],
+\label{eq:div-interval}
+\end{equation}
+a factor of $13.2$, while the barrier stays at $1.164365133$ and the Langevin form
+at $-1.157734251$ to machine precision and local detailed balance holds to
+$3.6\times10^{-15}$. Evaluated at a common cutoff of $10^{-3}$ the path entropy
+production itself runs over $[298.8,\,989.3]$.
+
+In one dimension this moves a number without reversing a verdict, for the reason
+given in Sec.~\ref{sec:1dnogo}. In two it reverses the verdict. The rate at which
+the path leaves the neighbourhood of a fixed point is no longer a scalar
+derivative there: $|b'|$ must be read as the positive eigenvalue of the drift
+Jacobian along which the heteroclinic orbit actually departs, and we assume, as is
+generic and as we verify on these members, that the orbit has nonzero weight on
+that slow mode. With that reading, on the network of
+Sec.~\ref{sec:twospecies} the ratio of divergence coefficients at the two wells is
+$3.260$ on the unsplit network, $0.945$ with the gauge loaded on $x$ at
+$15.7\,k_BT$, and $9.321$ loaded on $y$:
+\begin{equation}
+\frac{\sigma_{\rm lo}/|b'_{\rm lo}|}{\sigma_{\rm hi}/|b'_{\rm hi}|}
+\;\in\;[0.945,\,9.321],
+\label{eq:div-ratio-2d}
+\end{equation}
+an interval straddling unity [Fig.~\ref{fig:path}(b)]. The steady-state ratio
+$\slo/\shi$ sweeps $[0.466,4.595]$ on the same three members, so both versions of
+the criterion reverse together while the occupation stays at $4.45$ to $1$. Across these members the drift Jacobians agree to
+$3.6\times10^{-9}$, which is the finite-difference step and not a difference of
+models, and local detailed balance holds to $1.8\times10^{-15}$. A rule preferring
+the well of larger path entropy production therefore returns opposite answers on
+one and the same process, and so does the rule preferring the smaller.
+
+\subsection{What their own relation says at degeneracy}
+
+There is a sharper way to put this, using the relation of
+Ref.~\cite{CookEndres2020} rather than arguing against it. Writing the mean first
+passage time as $T_{A\to B}=Q_{A\to B}\,e^{\Omega\mathcal{A}_{A\to B}}$, that work
+obtains
+\begin{equation}
+\log\frac{p_A}{p_B}
+=\log\frac{Q_{B\to A}}{Q_{A\to B}}
++\Omega\big(\mathcal{A}_{A\to B}-\mathcal{A}_{B\to A}\big),
+\label{eq:cook-endres-split}
+\end{equation}
+and then argues that for large $\Omega$ only the second term should contribute,
+treating $Q$ as a constant. Now $\mathcal{A}_{A\to B}=I(c_S)-I(c_A)$, so the second
+term is $-\Omega\,\Delta I$ and it vanishes identically at degeneracy---we confirm
+the action gap is zero to $10^{-15}$ on every member of the family. The term set
+aside is therefore not subleading at degeneracy. It is the entire answer. It does
+not become negligible as $\Omega$ grows; it becomes everything.
+
+The numbers make the point. On the five members the action difference is zero
+while the occupation ratio is not: the closed form \eqref{eq:schlogl-occ} gives
+$33.597$, $13.367$, $6.459$, $3.375$ and $1.826$, and the extrapolated exact
+chains of Table~\ref{tab:schlogl} give $33.597$, $13.367$, $6.459$, $3.384$ and
+$1.679$, the two agreeing except on the last member, where the barrier is small
+enough that a two-well asymptotic expansion should not be trusted and
+Table~\ref{tab:schlogl} reports the discrepancy. Equation
+\eqref{eq:cook-endres-split} with $Q$ held constant predicts $1$ in every case,
+on either accounting. The residual is the prefactor ratio, and the rest of this
+paper computes it.
+
+%=======================================================================
+\section{What does decide: the escape prefactor}
+\label{sec:transport}
+%=======================================================================
+
+Having removed entropy production and local criteria generally, we must say what
+takes their place. The answer is the subexponential prefactor of \eqref{eq:wkb},
+which is exactly the factor $Q$ that \eqref{eq:cook-endres-split} sets aside.
+
+We should be explicit about what in the following is new, because the machinery is
+not. The WKB amplitude equation for multidimensional master equations, and its
+solution by propagating the curvature along the characteristics, are due to Black
+and McKane~\cite{BlackMcKane2011}, who computed the prefactor of a two-variable
+epidemic model this way; the underlying construction goes back to the
+weak-noise potential theory of Graham and
+T\'el~\cite{Graham1977,GrahamTel1984,GrahamTel1985} and is reviewed
+in~\cite{AssafMeerson2017,RMP2025}. For diffusions the corresponding formula is
+classical~\cite{Kramers1940,Hanggi1990,Naeh1990} and has been made rigorous in the
+irreversible case~\cite{BR2016}. We rederive the equation in
+Sec.~\ref{sec:transport-derivation} because we need it in a specific form and
+because the derivation fixes the notation for what follows, not because it is ours.
+
+What is new is the use. First, that this prefactor is the quantity that decides
+selection at degeneracy, which is what Secs.~\ref{sec:criterion}--\ref{sec:path}
+establish by elimination. Second, an objective criterion for the truncation order
+of the lattice fit it must be compared against
+(Sec.~\ref{sec:closure}). Third, a family of processes sharing one exact
+quasipotential, on which the prediction can be tested with the exponential
+cancelled identically rather than estimated (Sec.~\ref{sec:circulation}). And
+fourth, the prediction itself: an occupation ratio computed from rate functions
+alone, with no distribution, escape time or lattice among the inputs.
+
+\subsection{The transport equation}
+\label{sec:transport-derivation}
+
+Insert \eqref{eq:wkb} into the stationary form of \eqref{eq:master} and expand
+consistently in $V^{-1}$. Three expansions are needed. The propensity evaluated at
+the source site,
+\begin{equation}
+w_r\big(c-\tfrac{\nu_r}{V}\big)
+=w_r(c)-\tfrac{1}{V}\,\nu_r\!\cdot\!\grad w_r(c)+O(V^{-2});
+\end{equation}
+the exponent of the ratio of stationary weights,
+\begin{equation}
+-V\Big[I\big(c-\tfrac{\nu_r}{V}\big)-I(c)\Big]
+=\nu_r\!\cdot\!\grad I-\tfrac{1}{2V}\,\nu_r\!\cdot\!\Hess I\,\nu_r+O(V^{-2});
+\end{equation}
+and the amplitude,
+$\varphi(c-\nu_r/V)-\varphi(c)=-\tfrac1V\nu_r\!\cdot\!\grad\varphi+O(V^{-2})$.
+Collecting, the stationary equation becomes
+\begin{multline}
+0=\sum_r w_r\big(e^{\nu_r\cdot\grad I}-1\big)\\
+-\frac1V\sum_r e^{\nu_r\cdot\grad I}
+\Big[\nu_r\!\cdot\!\grad w_r
++w_r\Big(\tfrac12\nu_r\!\cdot\!\Hess I\,\nu_r
++\nu_r\!\cdot\!\grad\varphi\Big)\Big]\\
++O(V^{-2}).
+\label{eq:orders}
+\end{multline}
+The first line is $H(c,\grad I)$ and its vanishing is the Hamilton--Jacobi
+equation. Setting the second line to zero and identifying
+\begin{equation}
+\sum_r w_re^{\nu_r\cdot\grad I}\nu_r=b,\qquad
+\sum_r w_re^{\nu_r\cdot\grad I}\nu_r\nu_r^{\top}=Q,
+\end{equation}
+together with
+$\sum_re^{\nu_r\cdot\grad I}\,\nu_r\!\cdot\!\grad w_r=\Tr H_{pc}$, where
+$H_{pc}=\grad_p\grad_cH$ evaluated at $(c,\grad I)$, gives the transport equation
+in the form it comes out,
+\begin{equation}
+b\cdot\grad\varphi=-\Tr H_{pc}-\tfrac12\Tr\!\big(Q\Hess I\big).
+\label{eq:transport-raw}
+\end{equation}
+Differentiating $b_i=H_{p_i}(c,\grad I(c))$ and summing over $i$ yields the
+identity
+\begin{equation}
+\dive b=\Tr H_{pc}+\Tr\!\big(Q\Hess I\big),
+\label{eq:divb}
+\end{equation}
+which we confirm numerically to $6\times10^{-10}$, and eliminating $\Tr H_{pc}$
+puts \eqref{eq:transport-raw} in the form we shall use,
+\begin{equation}
+b\cdot\grad\varphi=-\dive b+\tfrac12\Tr\!\big(Q\Hess I\big).
+\label{eq:transport}
+\end{equation}
+
+Equation \eqref{eq:transport} is a linear first-order partial differential
+equation for $\varphi$, whose characteristics are the integral curves of $b$, that
+is, the instantons. It has the shape of Eq.~(3.6) of Bouchet and
+Reygner~\cite{BR2016} for irreversible diffusions, with their diffusion matrix
+replaced by the tilted $Q$ of \eqref{eq:bQ}. That replacement is the precise
+reason a chemical Langevin approximation~\cite{Gillespie2000} can get the
+quasipotential right and the prefactor wrong: the Langevin approximation uses the
+untilted $\sum_rw_r\nu_r\nu_r^{\top}$, which agrees with $Q$ only where
+$\grad I=0$, and the prefactor is an integral along a path on which
+$\grad I\neq0$ everywhere except at its endpoints. This matters for
+Sec.~\ref{sec:path}, where the criterion under test is formulated in the Langevin
+approximation, and it is the same substitution that makes its path entropy
+production finite where the exact expression diverges. We verified \eqref{eq:transport} against a numerically
+exact stationary law on the network of Sec.~\ref{sec:measure}: over the region
+carrying mass, the median relative residual is $9.3\times10^{-5}$. The
+distribution is not uniform, and we give its tail rather than the median alone:
+the ninetieth percentile of the relative residual is $8.8\times10^{-2}$,
+concentrated where $\grad I$ is small and the relative measure is correspondingly
+ill-conditioned. That tail is the reason we do not treat the residual as the
+validation of the prefactor; the validation is the comparison against the lattice
+occupation in Sec.~\ref{sec:predict}, which the residual only has to make
+plausible.
+
+\subsection{Van Vleck form}
+
+Along a characteristic $\dot c=b$, Eqs.~\eqref{eq:transport} and \eqref{eq:divb}
+give
+\begin{equation}
+\frac{d\varphi}{dt}=-\tfrac12\big[\dive b+\Tr H_{pc}\big].
+\label{eq:phidot}
+\end{equation}
+With $M(t)=\partial c(t)/\partial c(0)$ the Jacobi matrix of the instanton flow,
+Liouville's formula gives $\tfrac{d}{dt}\log\det M=\dive b$, so integrating
+\eqref{eq:phidot} yields
+\begin{equation}
+e^{\varphi}\;\propto\;(\det M)^{-1/2}\,
+\exp\!\Big[-\tfrac12\!\int\!\Tr H_{pc}\,dt\Big].
+\label{eq:vanvleck}
+\end{equation}
+The factor $(\det M)^{-1/2}$ is the Van Vleck determinant, the Gaussian
+fluctuation determinant of the Freidlin--Wentzell action about its minimiser; the
+second factor is the jump-process analogue of the $\dive$-of-drift term familiar
+from diffusions. The eikonal treatment this rests on is
+old~\cite{Kubo1973,Ludwig1975,Dykman1994,EK2009,MaierStein1997}; what the tilted
+$Q$ adds is the multidimensional jump case.
+
+Equation \eqref{eq:vanvleck} is written as a proportionality deliberately, and the
+constant is not a detail: \eqref{eq:transport} is a linear transport equation along
+characteristics, so it fixes $\varphi$ only up to one multiplicative constant per
+characteristic family, and the ratio we are after is a comparison of two such
+families. Neither is \eqref{eq:vanvleck} usable as it stands at its own starting
+point, since the instanton leaves the well only in infinite time and $\det M$
+degenerates there. Both problems are resolved the same way, and it is the reason
+the calculation is organised as it is. In each basin the constant is fixed at the
+well, where the stationary law must reduce to the linear-noise Gaussian, so that
+$\varphi$ is anchored by $\Hess I=Z$ from the invariant Lagrangian subspace rather
+than by the integral; the singular behaviour is then absorbed because what is
+propagated is $\Hess I$ itself, by the Riccati equation of
+Appendix~\ref{app:numerics}, and not $\det M$. The two constants are tied to each
+other by carrying both legs to a common matching radius about the \emph{same}
+saddle and taking the difference there. This is why only the difference of the two
+leg integrals has a plateau in that radius, as reported in
+Sec.~\ref{sec:predict}: each leg separately retains an $O(\rho)$ dependence on
+where it is cut off, and those two dependences cancel because the cut is the same
+surface for both. What the argument does not supply is a proof that the
+cancellation is exact to all orders; to the order we work it is verified
+numerically, and its residual is the limitation recorded in
+Sec.~\ref{sec:limitations}(ii).
+
+\subsection{Local and nonlocal parts of the occupation}
+
+Two quantities must now be kept apart, as anticipated in Sec.~\ref{sec:peakmass}.
+The occupation of an attractor is the mass of its basin, and a mass carries the
+Gaussian volume of the well as well as the peak height. Where the depths agree,
+\begin{equation}
+\log\frac{\Plo}{\Phii}
+=\underbrace{\varphi_{\rm lo}-\varphi_{\rm hi}}_{\text{nonlocal}}
++\underbrace{\tfrac12\log\frac{\det\Sigma_{\rm lo}}{\det\Sigma_{\rm hi}}}_{\text{local}}
++O(V^{-1}),
+\label{eq:split}
+\end{equation}
+with $\Sigma$ the linear-noise covariance, equal to $(\Hess I)^{-1}$ at a well.
+The second term follows from the rates through a Lyapunov equation at each well
+and is local; the first is a path integral along the instanton and is not. Neither
+is determined by $\sigma$---which is not to say that neither is correlated with it,
+since both are built from the same rates---and by Sec.~\ref{sec:circulation} the
+second can vanish identically while the first does not.
+
+This also settles the status of the least-action argument of
+Ref.~\cite{Endres2017} in the form in which it was offered. The quasipotential is
+the first-order term and the amplitude the second-order term of one and the same
+variational problem, so a least-action argument does fix the weights---through the
+action's minimum and its fluctuation determinant, not through the entropy
+production of the reservoir fluxes. Asking which further extremum principle
+governs $\varphi$ has no content, because there is no second principle:
+$\varphi$ solves \eqref{eq:transport}, an ordinary linear PDE with no variational
+character of its own. The replacement for an extremum principle is a computation.
+
+%=======================================================================
+\section{Measuring the prefactor, and predicting it}
+\label{sec:measure}
+%=======================================================================
+
+Sections~\ref{sec:schlogl}--\ref{sec:gauge} are negative, apart from
+Sec.~\ref{sec:shift}, and \eqref{eq:transport}--\eqref{eq:split} are formal. This
+section joins them: on a standard model of which we tune a single parameter, we
+measure the occupation at exact degeneracy and then reproduce it from the rate
+functions alone.
+
+\subsection{The standard toggle switch, tuned only to degeneracy}
+\label{sec:toggle}
+
+The objection to the constructions of Sec.~\ref{sec:gauge} is that $I$ was
+prescribed in \eqref{eq:gauge} and the constants optimised in
+\eqref{eq:twospecies-crn}. We therefore use the standard toggle
+switch~\cite{Gardner2000,WarrenTenWolde2005}
+\eqref{eq:toggle}, in which $I$ has no closed form and nothing is adjustable but a
+single promoter strength, taking $\beta\neq\gamma$ so that no swap symmetry can
+enforce degeneracy for a trivial reason. By Sec.~\ref{sec:notoggle} this network
+has no thermodynamically consistent realisation, so no statement about $\sigma$ is
+made on it; only the generator is used, and for the generator \eqref{eq:toggle} is
+a perfectly well-defined Markov jump process.
+
+Sweeping $a_1$ moves the two barriers in opposite directions. Since
+\begin{equation}
+d(V,a_1):=\log\frac{\pi(\clo)}{\pi(\chii)}=-Vg+k+\frac{m}{V}+O(V^{-2}),
+\label{eq:dV}
+\end{equation}
+at the value of $a_1$ where the depths agree the $V$-linear term vanishes and every
+$V$ returns the same number; neither $g$ nor the intercept requires the
+quasipotential. We fit $d$ twice, once with $\pi$ at the two wells, whose intercept
+is $\varphi_{\rm lo}-\varphi_{\rm hi}$, and once with the two basin masses, whose
+intercept is the occupation ratio of \eqref{eq:split}. Basins are assigned by
+integrating the drift; the mass whose assignment is ambiguous is
+$2\times10^{-5}$. Parameters sit near the cusp of the bistable region so that the
+barrier at degeneracy is small, keeping $V\Delta I$ below the conditioning wall of
+the exact sparse solve.
+
+At $a_1=1.960931$, $a_2=2$, $\beta=2$, $\gamma=3$, seven system sizes from $V=110$
+to $340$ on a depth-carved sublattice give
+\begin{equation}
+\varphi_{\rm lo}-\varphi_{\rm hi}=-0.02199,\qquad
+\log\frac{\Plo}{\Phii}=0.15822,
+\label{eq:headline}
+\end{equation}
+so the low basin holds $53.9\%$ of the mass [Fig.~\ref{fig:measure}(a)]. Note that
+the two do not agree in sign: the taller peak is the high well, the heavier basin
+the low one, which is the concrete form of Sec.~\ref{sec:peakmass}.
+
+That the degeneracy is real and not an artefact of extrapolation was checked
+independently, with no lattice input, by solving $H(c,\grad I)=0$ by polynomial
+collocation in each basin subject to $I=0$, $\grad I=0$ and $\Hess I=Z$ at the
+well, $Z$ being fixed by the invariant Lagrangian subspace of the linearised
+Hamiltonian flow (Appendix~\ref{app:numerics}). This locates the same degeneracy
+at $a_1^\ast=1.9610624$ against $1.960931$ from the lattice, a relative agreement
+of $6.7\times10^{-5}$.
+
+\subsection{Choosing the truncation order by an identity}
+\label{sec:closure}
+
+Fitting \eqref{eq:dV} requires a decision---how many terms of the $1/V$ series to
+keep---and the answer changes with it. With seven volumes the columns of
+\eqref{eq:dV} are nearly dependent, $\mathrm{cond}=1.4\times10^{11}$, so this is
+not a decision that residuals alone can make: adding the $O(V^{-2})$ column moves
+the intercept while \emph{improving} the residual.
+
+We resolve it with a criterion that does not involve the fit. Equation
+\eqref{eq:split} is an identity between three quantities, two of which we obtain
+from separate fits---the intercept of the peak series and the intercept of the
+basin series---while the third, the Gaussian term, follows independently from the
+rates through a Lyapunov equation at each well. Only the correct truncation makes
+the identity close. For the primary network the residual of \eqref{eq:split} is
+$-2.4\times10^{-6}$ with three terms and $6.8\times10^{-3}$ with four, a
+discriminating margin of $2800$; the Gaussian term is $0.180206$. For the second
+parameter set the verdict goes the other way---$-1.07\times10^{-2}$ with three
+terms against $3.3\times10^{-4}$ with four, a margin of only $33$---and we report
+that weakness rather than hiding it, since a margin of $33$ can be overturned by
+dropping the smallest volume.
+
+We regard this as the methodological contribution of this section. Asymptotic
+truncation order is usually chosen by inspection; here it is chosen by validating
+against a decomposition whose terms are independently computable, which is an
+objective criterion available whenever such a decomposition exists.
+
+\subsection{The bound on the depth term}
+
+On the depth difference we quote a bound rather than an identity, because a fitted
+$g$ that is small is not evidence that $g$ vanishes. What is robust is the size of
+its contribution: $Vg$ at the largest volume is $0.9\%$ of the measured occupation
+asymmetry for the primary network and $0.9\%$ for the second, so the exponential
+asymptotics cannot be doing the selecting. The honest uncertainty on the intercept
+is the shift between the three- and four-term fits, not the fit's own standard
+error, and we propagate the former throughout.
+
+\subsection{The prediction from the rates alone}
+\label{sec:predict}
+
+The measurement establishes that something subexponential selects, and
+\eqref{eq:vanvleck} says what it should be. The two are joined only if
+\eqref{eq:headline} can be reproduced without ever looking at a distribution.
+
+One qualification belongs here rather than in a footnote, since it is the natural
+place to suspect circularity. ``From the rates alone'' means that the computation
+below takes as input the rate functions, the fixed points obtained from them, and
+nothing else: no stationary law, no escape time, no lattice quantity enters before
+the prediction is complete, and the measured values are used only afterwards, for
+comparison. It does not mean that the \emph{parameter} $a_1$ fell out of the sky.
+Degeneracy is a codimension-one condition and $a_1$ was tuned to meet it, initially
+by the lattice fit quoted above. That tuning is not part of the prediction and does
+not make it circular---the independent collocation solve locates the same
+degeneracy at $a_1^\ast=1.9610624$ with no lattice input---but the honest statement
+of what follows is that it is conditional on the specified rate functions.
+
+Integrating \eqref{eq:transport} along characteristics naively fails here, and the
+reason is structural rather than incidental. Instantons are characteristics of the
+Hamilton--Jacobi equation, and at this saddle the two rates are $\mu_u=0.221$ and
+$|\mu_s|=2.221$: a trajectory traced back from the saddle is compressed onto the
+instanton in one direction and expelled ten times faster in the other, so no
+attainable pointwise accuracy in a fitted $I$ keeps it on the ridge. We therefore
+solve for the three ingredients separately, and the choices matter enough to
+record.
+
+\emph{The path} is traced under $-b$ using only $\grad I$, which is stable.
+\emph{The curvature} $\Hess I$ is propagated by a Riccati equation \emph{from the
+well}, where its linearisation has one growing mode instead of two, rather than
+being read off the fit: a fit pinning the barrier to $5\times10^{-7}$ still
+disagrees with itself about $\Tr(Q\Hess I)$ by enough to move the answer by $0.1$
+on a target of $0.022$, and holding the path fixed while varying only the fitted
+field reproduces the entire scatter. \emph{The saddle boundary layer} is handled by
+a first-order expansion of $\Hess I$ in the distance from the saddle; keeping only
+the constant term looks harmless, the region being $0.1$ across, but the approach
+to a hyperbolic point is exponentially slow and an $O(\rho)$ error in the integrand
+becomes an $O(0.1)$ error in the answer.
+
+With those three choices the prediction develops a genuine plateau in the matching
+radius [Fig.~\ref{fig:measure}(c)], and adding the local term of \eqref{eq:split},
+itself a Lyapunov solve at the two wells, gives the occupation ratio outright:
+\begin{equation}
+\frac{\Plo}{\Phii}=1.1712\ \text{(rates only)},
+\qquad 1.1714\ \text{(lattice)},
+\label{eq:predicted}
+\end{equation}
+a relative agreement of $1.6\times10^{-4}$. The input to the first number is four
+rate functions; no stationary distribution, escape time or lattice enters.
+
+That agreement is partly flattered by the local term, which is large and exact, so
+we give the accuracy of each piece separately in Table~\ref{tab:predict}, and we
+put error bars on the measurement as well as on the prediction. The lattice
+amplitude is obtained by fitting a truncated $1/V$ series, and the honest width of
+that number is how far it moves when one volume is dropped at a time. On the first
+network the measurement is then $-0.02212$, moving over $[-0.02308,-0.02158]$ as each volume is
+dropped in turn, against a prediction of $-0.02215$ whose own spread over
+polynomial degrees is $0.00063$. The prediction lies inside the measured range and
+differs from its central value by $0.12\%$, an order of magnitude inside that
+range's own half-width.
+
+The second network needs two remarks, one about the basis and one about the
+measurement. A Hill coefficient of $3/2$ puts a branch point of
+$a_1/(1+y^{3/2})$ at $y=0$, only $0.154$ from the upper well, while the
+collocation region reaches $0.73$ in $y$: the ratio of reach to distance is
+$4.74$, which is not slow convergence but none, against $0.63$ for the
+corresponding branch of the first network. Rebuilding the polynomial in
+$v=\sqrt{y}$ turns that rate into $a_1/(1+v^{3})$, whose nearest singularity is a
+pole $0.87$ away, and brings the ratio to $0.63$. The change of variable is exact,
+being a diagonal reparametrisation carried through by the chain rule, and
+switching it off reproduces every number in this paper. On the affected branch the
+Hamilton--Jacobi residual falls by a factor of $23$ and the barrier stops moving
+with polynomial degree, from a spread of $4.2\times10^{-5}$ to
+$3.6\times10^{-7}$.
+
+With that fixed the prediction is $-0.09642(77)$. The measurement is the
+uncertain one here. The truncation order selected by the identity of
+Sec.~\ref{sec:closure} is four terms, and that fit carries a condition number of
+$1.4\times10^{8}$: dropping one volume at a time moves it between $-0.098$ and
+$-0.066$, so it is $-0.08594(1086)$, a width of $12.6\%$ of its own value. The
+three-term fit, which the identity rejects by a factor of $33$, is three orders of
+magnitude better conditioned and gives $-0.09620(126)$. The prediction lies
+between the two and inside the range of each: the four-term fit moves over
+$[-0.0983,-0.0661]$ and the three-term fit over $[-0.0983,-0.0945]$ under the same
+perturbation. A comparison of central values against the
+identity-selected fit would report a discrepancy of $12.2\%$, which is smaller than
+that fit's own width of $12.6\%$; the limiting factor on this network is therefore
+the lattice measurement, not the theory. Propagated to the occupation ratio the
+prediction is $1.57185$ against a measured $1.58553$, an error of $0.86\%$.
+
+What the fix does \emph{not} do is remove the drift in the matching radius, and we
+locate that honestly. The residual sits in the lower leg, whose field is by then
+sound---residual $5\times10^{-6}$, barrier stable to $2\times10^{-4}$---but whose
+own amplitude integral has no plateau at any collocation depth we tried, drifting
+from $+0.0206$ to $+0.0163$, while the upper leg drifts from $-0.0719$ to
+$-0.1033$. Only the difference has a plateau: on the first network the two $O(r)$
+drifts cancel to $2\times10^{-4}$, here only to $2\times10^{-3}$. So what limits
+this network is the first-order treatment of the saddle boundary layer, not the
+representation of the field. The obvious culprit is excluded: the saddle's
+eigenvalue ratio $|\mu_s|/\mu_u$ is $8.2$ here against $10.0$ on the network that
+works.
+
+\begin{table}[tb]
+\caption{Prediction against measurement, piece by piece. The amplitude is the
+nonlocal term of \eqref{eq:split}, obtained by integrating \eqref{eq:transport}
+from the rate functions; the Gaussian term is the local one, a Lyapunov solve at
+each well. The parenthesised widths are sensitivities, not sampling errors: the
+lattice solves are deterministic, so on the predicted amplitude the width is the
+spread over polynomial degrees and on the measured amplitude it is the spread over
+which volume is dropped from the fit. Both are systematic, and we quote them
+because they are larger than the discrepancies they bracket. For the second
+network we give both truncation orders, because the one the
+identity selects is the worse conditioned of the two and the prediction lies
+between them. The starred convergence ratio is for the lower and upper branch
+separately; the upper one is $4.74$ before the basis is rebuilt in $v=\sqrt{y}$,
+and any ratio above unity means the basis does not converge at all.}
+\label{tab:predict}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & $\beta=2$ & $\beta=3/2$ \\
+ & $\gamma=3$ & $\gamma=4$ \\
+\colrule
+amplitude, predicted    & $-0.02215(63)$ & $-0.09642(77)$ \\
+measured, identity order & $-0.02212(47)$ & $-0.08594(1086)$ \\
+\quad relative gap      & $0.12\%$ & $12.2\%$ \\
+measured, other order   & $-0.02531(317)$ & $-0.09620(126)$ \\
+\quad relative gap      & $12.5\%$ & $0.23\%$ \\
+Gaussian term           & $0.180206$     & $0.548669$ \\
+$\Plo/\Phii$, predicted & $1.17123$ & $1.57185$ \\
+$\Plo/\Phii$, measured  & $1.17142$ & $1.58553$ \\
+relative error          & $0.016\%$ & $0.86\%$ \\
+\colrule
+truncation chosen       & three terms & four terms \\
+identity margin         & $2800\times$ & $33\times$ \\
+condition number        & $3.8\times10^{5}$ & $1.4\times10^{8}$ \\
+convergence ratio       & $0.68/0.63$ & $0.81/0.63^{\ast}$ \\
+$Vg$ / asymmetry        & $0.9\%$ & $0.9\%$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figs/fig_measure.pdf}
+\caption{Selection at degeneracy on the genetic toggle switch, and its prediction.
+\textbf{(a)} Both ratios from the same exact stationary law at seven system sizes.
+Neither trends in $V$: the depth term contributes under $1\%$ of the gap at every
+volume, so the exponential asymptotics is not choosing. The peak ratio is negative
+and the occupation ratio positive, so the two do not even agree in sign.
+\textbf{(b)} Their difference against the local Gaussian volume term, which follows
+from the rates through a Lyapunov equation at each well and is shown as the dashed
+line; the fitted constants of the two series differ from it by $2\times10^{-6}$.
+\textbf{(c)} The nonlocal part computed from the rates alone---quasipotential by
+Newton iteration on the Hamilton--Jacobi equation, curvature by the Riccati
+equation along the instanton, amplitude by integrating \eqref{eq:transport}---
+against the radius at which the saddle boundary layer is matched, for polynomial
+degrees $n=10$ to $14$. A plateau develops at $\rho\in[0.08,0.14]$, flanked by the
+tail's $O(\rho^2)$ error at large $\rho$ and by the Riccati mode's growth at small
+$\rho$. The band is the measurement with the uncertainty of panel (b)'s
+extrapolation. Nothing in panel (c) sees a probability distribution.}
+\label{fig:measure}
+\end{figure*}
+
+%=======================================================================
+\section{No caustics on the escape paths}
+\label{sec:caustics}
+%=======================================================================
+
+The scope of this section is narrower than its title may suggest, so we state it
+first: what is established below is that the escape paths entering the prefactor
+of Sec.~\ref{sec:predict} carry no caustic. We do not show that these basins are
+caustic-free, and we have not constructed a caustic in this network at all.
+
+Everything above presumes a single instanton reaching each point, as
+does~\cite{BR2016}. Where escape paths focus, $\det M$ in \eqref{eq:vanvleck}
+crosses zero, $\varphi$ diverges, and beyond the caustic the value at a point
+depends on the branch of arrival, so that $\varphi$ becomes a functional of the
+path rather than a function of the endpoint~\cite{Dykman1994,MaierStein1993}.
+Since caustics are reported in two-variable chemical systems, this network is
+where to look.
+
+The criterion is worth stating carefully, because a natural-looking substitute for
+it is wrong. A caustic is a zero of $\det M$, at which $\Hess I$ \emph{diverges};
+it is not a zero of $\det\Hess I$, and in a non-gradient system there is no reason
+for $I$ to be convex. Indeed $\Hess I$ at the saddle is necessarily indefinite,
+with eigenvalues $-0.2132$ and $+2.2063$ on the first network and $-0.2085$ and
+$+2.0925$ on the second, obtained from the invariant subspace of the rates with
+nothing fitted. Consistently with this, our fitted $\det\Hess I$ is negative at
+roughly half the grid points, reaching $-0.58$ on the first network and $-10.8$ on
+the second at the finest grid. None of that is a caustic, and we report it so that
+it is not mistaken for one.
+
+The criterion itself we apply directly, along the instantons, using the Riccati
+propagation of Sec.~\ref{sec:measure}: if the Lagrangian manifold folded, $\Hess
+I$ would blow up there and the integration would run away. On the lower leg of
+both networks it does not, $\|\Hess I\|$ staying at $2.04$ and $1.93$ over $63$
+and $51$ time units. On the upper leg it does run away---but at $0.0011$ and
+$0.0016$ from the saddle, inside the matching radius of $0.08$ to $0.14$ by
+factors of $75$ and $49$, in a region the amplitude computation never enters
+because it has already handed over to the saddle expansion. It runs away in the
+negative eigenvalue while the other stays near $2$, and the exact value at the
+inner boundary of that annulus is the finite indefinite matrix quoted above. This
+is the known failure of the Riccati branch on approach to a hyperbolic
+point, not a fold.
+
+The fitted field agrees, on the weaker evidence it can supply. A caustic must
+\emph{grow} under refinement; restricting to $I\le1.2\,I(c_S)$, beyond which the
+three-term fit in $V$ is separating three numbers from data at the solver's
+precision, the span of $\varphi$ reads $0.5626$, $0.5508$, $0.5725$ on grids of
+$26$, $34$, $42$ points per side, and $\|\Hess I\|$ is bounded. We also report the
+way this can be got wrong: without the restriction the apparent span grows from
+$11.2$ to $22.4$ with refinement, which is the fit degrading on low-mass points
+and an easy way to claim a caustic that is not there.
+
+What we claim is therefore narrower than the absence of caustics in these basins,
+which we have not shown and do not need. On the escape paths the prefactor uses,
+$\varphi$ is an ordinary function of state, so the calculation of
+Sec.~\ref{sec:measure} is legitimate. The regime in which the amplitude becomes a
+genuine functional of the path must be engineered rather than found, and we have
+not engineered one, which is one of the limitations of
+Sec.~\ref{sec:limitations}.
+
+%=======================================================================
+\section{Discussion}
+\label{sec:discussion}
+%=======================================================================
+
+\subsection{What exactly has been refuted}
+
+The negative result is not that entropy production predicts occupation poorly. It
+is fivefold, and the parts are logically independent.
+
+The criterion as applied in Ref.~\cite{Endres2017} compares an extensive quantity
+that contains the statistical weight as a factor, so it cannot be evidence about
+entropy production (Sec.~\ref{sec:circular}). The intensive criterion that remains
+is testable and false: on the equal-depth family of the Schl\"ogl network it names
+the wrong attractor at every point, by up to a factor of $34$ in occupation, in
+closed form (Sec.~\ref{sec:wrongwell}). And most generally, $\sigma$ at the
+attractors is not a function of the process, so no functional of it can predict
+anything the process determines (Sec.~\ref{sec:twospecies}).
+
+The path formulation of Ref.~\cite{CookEndres2020} does not escape either
+objection. Its finite part is an identity on a single-channel chain, reproducing
+the circularity of the first argument on the path instead of at the state; and its
+divergent part carries the retired steady-state entropy production as its
+coefficient and is moved by a gauge that leaves the generator alone, reproducing
+the third (Sec.~\ref{sec:path}). We note that these two are not alternatives: the
+formulation is circular where it converges and gauge-dependent where it does not.
+
+To this we add that the part of the answer no local quantity can supply is
+nonzero: two attractors can agree in every local invariant through second
+order---quasipotential, Hessian, both Jacobian eigenvalues, vorticity, drift, and
+all rates and their first derivatives---and still be occupied unequally by $48\%$
+(Sec.~\ref{sec:circulation}). The third and fourth arguments dispose of $\sigma$
+in both its formulations; the fifth disposes of local rules as a class.
+
+None of this says that local data is uninformative, and \eqref{eq:split} shows it
+is not: on the toggle switch the local Gaussian term is the larger of the two
+contributions and points the other way. That is also why entropy-production
+reasoning gets close enough to be tempting. Both $\sigma$ and $\varphi$ are
+sensitive to irreversibility and both vanish in the reversible limit, so on any
+one-parameter family driven away from equilibrium they will correlate. The
+correlation is not a principle.
+
+\subsection{The Keizer paradox and the order of limits}
+\label{sec:keizer}
+
+The argument of Ref.~\cite{Endres2017} against the earlier
+refutation~\cite{NicolisNicolis2010} is that the latter interchanged the
+large-volume and long-time limits, in the manner of the Keizer
+paradox~\cite{Keizer1987,VellelaQian2007}: a stochastic Schl\"ogl model with an
+absorbing state at $n=0$ eventually goes extinct, so its $t\to\infty$ law and the
+$V\to\infty$ deterministic steady state need not agree, and conclusions drawn from
+the mismatch may be artefacts of the order in which the limits are taken. This is
+a real hazard and it is the reason the earlier refutation was not decisive. Our
+constructions are immune to it, for four separate reasons, and we set them out
+because this is the objection we expect.
+
+First, there is no absorbing state. In the network \eqref{eq:schlogl-crn} the
+supply $B\rightleftharpoons X$ has strictly positive forward rate at $c=0$---in the
+notation of \eqref{eq:schlogl-rates}, $f_0=r_1r_2r_3>0$ on every member of the
+equal-depth family---while the removal rate vanishes there. The chain is therefore
+irreducible on $\mathbb{Z}_{\ge0}$ and possesses a genuine normalisable stationary
+distribution. Extinction is not a competing attractor and there is no quasi-
+stationary approximation anywhere in the argument.
+
+Second, no limit is taken to define any quantity we compare. The occupations are
+basin masses of the exact stationary distribution of the master equation at finite
+$V$, computed by sparse linear algebra; the entropy production is
+\eqref{eq:sigma-def} evaluated at finite $V$. Where we do use $V\to\infty$---in
+extrapolating $\log(\Plo/\Phii)$ in $1/V$---it is to \emph{measure} a coefficient
+whose $V$-independence at degeneracy is itself the check, and Table~\ref{tab:shift}
+verifies convergence rather than assuming it.
+
+Third, the equal-depth condition is defined by the quasipotential
+\eqref{eq:maxwell}, an exact integral of the rate ratio, and not by comparing a
+deterministic object with a stochastic one. We never place a deterministic entropy
+production alongside a master-equation weight taken in a different limit: both
+sides of every comparison are evaluated at the same finite $V$ and at the same
+concentrations.
+
+Fourth, and decisively, the gauge argument of Sec.~\ref{sec:twospecies} involves no
+limit whatsoever. Two networks have the same generator, hence the same exact
+stationary distribution at every finite volume, and different $\sigma$. There is no
+order of limits to confuse, because there are no limits.
+
+\subsection{``All else being equal''}
+
+A second line of defence is that an extremum principle is meant to be applied all
+else being equal, and that our constructions violate that by changing the network.
+The reply is that an equal-depth point is the strongest available form of ``all else
+being equal''. The entire exponential asymptotics---barriers, Arrhenius factors,
+the whole of Freidlin--Wentzell theory---is identical between the two attractors by
+construction. In the circulation family every local invariant through second order
+is identical as well. If the qualification is meant to exclude these cases, it
+excludes precisely the cases in which the criterion would have content, and there
+is nothing left for it to predict.
+
+For the thermodynamic gauge the reply is sharper still: nothing about the
+\emph{process} is changed at all. The two networks are indistinguishable to any
+observer of the molecule counts, at every volume and every time. What differs is
+the bookkeeping of which reservoir supplies which reaction, and a selection rule
+that depends on that bookkeeping is not a rule about the system's behaviour.
+
+\subsection{Relation to Landauer's blowtorch theorem}
+\label{sec:landauer}
+
+The oldest form of the present argument is Landauer's, and it must be acknowledged
+before any claim of novelty is made. Landauer observed that the steady-state
+entropy production and its derivatives do not characterise the relative stability
+of states~\cite{Landauer1975a,Landauer1975b}, and demonstrated it with what became
+known as the blowtorch theorem~\cite{Landauer1988}: heating a small region of a
+barrier redistributes the population between two wells without changing the
+potential, so the relative occupation is not a functional of the potential alone
+and is sensitive to conditions along the path between the states.
+
+Our Sec.~\ref{sec:circulation} is a chemical, discrete-state analogue of that
+observation: it holds the quasipotential and all local data at the wells fixed and
+changes the occupation by $48\%$ through what happens between them. We claim no
+priority for that idea and regard the agreement as a check on our construction.
+
+Three things here are not in the blowtorch argument. First, the counter-example of
+Sec.~\ref{sec:schlogl} is closed-form and lands on the specific modern claim, on
+its own worked model, at exact degeneracy, which is what makes it decisive rather
+than suggestive. Second, the thermodynamic gauge of Sec.~\ref{sec:twospecies} is a
+different kind of statement: the blowtorch changes the physical system and finds
+that the occupation follows the path and not the endpoints, whereas the
+thermodynamic gauge changes \emph{nothing} about the physical process---the same
+generator, hence the same distribution at every volume and every time---and finds
+that $\sigma$ moves anyway. The blowtorch shows that a local criterion is
+incomplete; the gauge shows that this particular criterion is not even well posed.
+Third, the blowtorch is qualitative, and
+Secs.~\ref{sec:transport}--\ref{sec:predict} supply the quantitative replacement:
+the occupation ratio predicted to $1.6\times10^{-4}$ from the rate functions alone.
+
+\subsection{Relation to macroscopic fluctuation theory and to landscape--flux}
+
+For diffusive systems, macroscopic fluctuation theory gives the quasipotential as
+the solution of a variational problem and identifies its Hamilton--Jacobi
+structure~\cite{Bertini2015,Bertini2001}. Equation \eqref{eq:transport} is the
+next order of the same expansion for jump processes, and \eqref{eq:split} the
+resulting decomposition of occupation. We are therefore not proposing an
+alternative framework: we are computing a term that the framework contains and
+that the selection question turns out to depend on.
+
+The landscape--flux programme of Wang and
+collaborators~\cite{WangXuWang2008,Wang2015} argues that nonequilibrium dynamics is
+governed by the landscape together with a curl flux, and relates the flux to
+dissipation. Our results bear on this in two opposite directions, and it is worth
+being explicit. The circulation gauge of Sec.~\ref{sec:circulation} is exactly a
+construction that holds the landscape fixed and varies the flux, and it finds that
+the occupation \emph{does} change---by $48\%$ with all local data fixed. To that
+extent our result supports the central dynamical claim of that programme, and
+quantifies it: the flux contribution to occupation at degeneracy is the whole of
+it. What we deny is the further step of identifying the deciding quantity with a
+thermodynamic scalar. The thermodynamic gauge of Sec.~\ref{sec:twospecies} holds
+the flux fixed---the generator, hence every current, is unchanged---and moves
+$\sigma$ across unity. Flux matters; $\sigma$ is not a function of flux.
+
+\subsection{What survives of minimum entropy production}
+
+Nothing here touches the minimum entropy production principle in its defensible
+form. Prigogine's result~\cite{Prigogine1947,Klein1954} is a statement about
+relaxation towards a \emph{single} nonequilibrium steady state in the linear regime,
+made precise by Maes and Neto\v{c}n\'y as a dynamical fluctuation
+law~\cite{MaesNetocny}. It says nothing about selecting among several attractors,
+which is a large-deviation question at exponentially long times. The two
+principles are not competitors on the same ground, and the fact that they are often
+discussed as if they were~\cite{MartyushevSeleznev2014} is a symptom of the
+confusion this paper is trying to remove: the selection question is settled by an
+action and its fluctuation determinant, and neither an entropy production maximum
+nor a minimum enters.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+Five limitations are worth stating plainly, and we distinguish them by what they
+affect. None of them affects the negative results of
+Secs.~\ref{sec:criterion}--\ref{sec:path}, which rest on closed-form algebra and
+exact linear algebra; the first three concern the range of validity of the
+constructive replacement.
+
+\emph{(i) The WKB ansatz and the saddle matching are not proved.} We take both at
+the level of rigour of Ref.~\cite{Dykman1994}. Bouchet and Reygner~\cite{BR2016}
+are rigorous for irreversible diffusions; a rigorous Eyring--Kramers formula for
+multidimensional jump processes appears to be open, and \eqref{eq:transport} would
+be the object such a theorem would have to control.
+
+\emph{(ii) The saddle boundary layer is treated only to first order.} On the
+second network this is the binding limitation. The $y^{3/2}$ branch point is dealt
+with (Sec.~\ref{sec:predict}), and what remains is that neither leg's amplitude
+integral has a plateau in the matching radius of its own: only their difference
+does, because the two $O(\rho)$ drifts cancel, and on that network they cancel to
+$2\times10^{-3}$ rather than the first network's $2\times10^{-4}$. Carrying the
+expansion to second order would remove the reliance on that cancellation. As
+matters stand the prediction falls inside the measured range, but that range is
+$12.6\%$ wide, so the comparison is not a sharp test of the method.
+
+\emph{(iii) No caustic has been constructed.} The single-branch theory of
+Sec.~\ref{sec:transport} therefore remains untested against the one regime in which
+it is known to fail. Section~\ref{sec:caustics} establishes only that the escape
+paths we use are not in that regime---not that these basins contain no caustics,
+which we have not shown.
+
+\emph{(iv) Every lattice number rests on exact linear algebra} for the stationary
+law, which restricts us to $V\Delta I\lesssim20$--$30$ and to two species. The
+ratio construction of \eqref{eq:gauge}, in which the exponential cancels
+identically between family members, evades that bound and is the natural route to
+more species.
+
+\emph{(v) The prefactor depends on the mesoscopic model, not only on its scaling
+limit.} Equation~\eqref{eq:massaction-closed} makes this quantitative: the
+density-dependent chain and the falling-factorial chain of the same network share a
+deterministic limit, a quasipotential and an entropy production, and differ in
+occupation ratio by up to a factor of two. Everything we predict is therefore
+predicted for a specified mesoscopic process, and $\varphi$ should not be read as a
+functional of the macroscopic rate law. This sharpens rather than weakens the
+negative results, which hold under both conventions, but it does bound what a
+``prediction from the rates alone'' can mean: the rates must be the mesoscopic
+ones.
+
+\subsection{Outlook}
+
+The constructions here suggest three concrete continuations. The displacement
+\eqref{eq:shift} is an experimentally accessible finite-size signature of the
+prefactor in a driven bistable chemical system, and it is a prediction with no free
+parameters. The thermodynamic gauge gives a way to ask, of any proposed
+thermodynamic selection criterion, whether it is a function of the process---a test
+we would suggest applying before such criteria are proposed rather than after.
+And \eqref{eq:transport} is a linear PDE on the graph of the instanton flow, so
+solving it in higher dimensions is a tractable numerical problem, which is where a
+predictive theory of attractor selection in larger networks would begin.
+
+\begin{acknowledgments}
+The computations were performed with NumPy, SciPy and Matplotlib.
+\end{acknowledgments}
+
+\bigskip
+\noindent\emph{Data and code availability.}---All numbers quoted in this paper are
+produced by the scripts accompanying it and stored as machine-readable results; a
+verification script re-derives every number in the text and tables from those
+results and fails on any discrepancy.
+
+\appendix
+
+%=======================================================================
+\section{Numerical methods}
+\label{app:numerics}
+%=======================================================================
+
+\emph{Exact stationary laws.} The generator of \eqref{eq:master} is assembled as a
+sparse matrix on a rectangular lattice, or on a depth-carved sublattice retaining
+sites with $I$ below a cutoff, and $\pi$ is obtained from $L^{\top}\pi=0$ with a
+normalisation row, by sparse LU. Residuals $\|L^{\top}\pi\|_\infty$ are $10^{-15}$
+to $10^{-14}$ relative to the largest generator entry. The mass on the lattice
+boundary is monitored and reported for every solve; it is at most
+$9.9\times10^{-6}$ for the two-species network and $3\times10^{-11}$ for the
+circulation family. No trajectory sampling is used anywhere in this paper: the
+occupation ratios we quote are properties of $\pi$ itself, not estimates from
+simulated paths~\cite{Gillespie1977}, which is what allows ratios as large as
+$33.6$ and as fine as one part in $10^{4}$ to be quoted at all.
+
+\emph{Basin assignment.} Sites carrying mass above $10^{-14}$ of the peak are
+assigned to a basin by integrating the deterministic drift with a fourth-order
+Runge--Kutta step small enough for the stiffest well. Mass that reaches neither
+well within the integration time is reported separately as unassignable; it is
+$10^{-15}$ for the two-species network and $2\times10^{-5}$ for the toggle switch.
+
+\emph{Quasipotential by collocation.} $H(c,\grad I)=0$ is solved in each basin by
+polynomial collocation in $(c_1,c_2)$, subject to $I=0$, $\grad I=0$ and
+$\Hess I=Z$ at the well. The Hessian $Z$ is not fitted: it is the unique positive
+solution determined by the invariant Lagrangian subspace of the linearised
+Hamiltonian flow at the well, obtained from the stable invariant subspace of the
+$2d\times2d$ matrix $\begin{pmatrix}H_{pc}&H_{pp}\\-H_{cc}&-H_{cp}\end{pmatrix}$.
+Degrees $10$ to $14$ are used, with column equilibration and degree laddering
+(each solve initialised by embedding the previous degree) to control conditioning.
+
+\emph{Curvature along the instanton.} $\Hess I$ is propagated from the well along
+the instanton by the matrix Riccati equation obtained by differentiating
+$H(c,\grad I)=0$ twice. Integrating \emph{from the well} rather than from the
+saddle is essential: the linearisation of the Riccati equation has one growing mode
+at the well and two at the saddle.
+
+\emph{Saddle boundary layer.} Near the saddle the instanton approaches
+exponentially slowly, so the integrand of \eqref{eq:phidot} must be accurate to
+first order in the distance $\rho$. We expand $\Hess I$ to first order about the
+saddle, the correction solving a Sylvester equation, and match at $\rho$ chosen on
+the plateau of Fig.~\ref{fig:measure}(c).
+
+%=======================================================================
+\section{Rate constants of the two-species network}
+\label{app:constants}
+%=======================================================================
+
+The six reactions of \eqref{eq:twospecies-crn}, with mass-action rate constants and
+the reservoir potentials $\mu=\log(k_+/k_-)$ that local detailed balance
+\eqref{eq:ldb} then forces. No property of these numbers is special: local
+detailed balance holds for any positive values.
+
+\begin{table}[tb]
+\caption{Rate constants of the network \eqref{eq:twospecies-crn}.}
+\label{tab:appB-constants}
+\begin{ruledtabular}
+\begin{tabular}{lccr}
+reaction & $k_+$ & $k_-$ & $\mu$ \\
+\colrule
+$A+2X\rightleftharpoons3X$    & $15.6185638944$ & $11.1790072848$ & $+0.334423$ \\
+$B\rightleftharpoons X$       & $0.0878169328$  & $4.3010095565$  & $-3.891351$ \\
+$C+Y\rightleftharpoons X+Y$   & $0.5994738620$  & $1.6519122060$  & $-1.013636$ \\
+$A'+2Y\rightleftharpoons3Y$   & $8.8288401318^{\ast}$ & $2.4040782980$ & $+1.300857$ \\
+$B'\rightleftharpoons Y$      & $4.4412811067$  & $8.1595411080$  & $-0.608245$ \\
+$C'+X\rightleftharpoons Y+X$  & $0.2118506765$  & $3.5978733652$  & $-2.832217$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The fixed points are
+\begin{align}
+\clo&=(0.4130944,\,2.2709282),\notag\\
+\chii&=(0.9103171,\,0.7545116),\notag\\
+c_S&=(0.7739954,\,1.3724184).
+\end{align}
+The depth difference satisfies $|g|<4\times10^{-4}$, as discussed in
+Sec.~\ref{sec:twospecies}, and the largest violation of \eqref{eq:ldb} over a grid
+of concentrations is $8.9\times10^{-16}$. The starred constant is the one tuned;
+the others come from the constrained optimisation described in
+Sec.~\ref{sec:twospecies}.
+
+%=======================================================================
+\section{Convergence data}
+\label{app:convergence}
+%=======================================================================
+
+\begin{table}[tb]
+\caption{Occupation of the degenerate two-species network,
+Sec.~\ref{sec:twospecies}, on three lattices. The basin ratio is constant to
+$1.3\times10^{-2}$ in the logarithm, as it must be at equal depth; the peak ratio
+drifts, which is the distinction of Sec.~\ref{sec:peakmass}. ``Edge'' is the mass
+on the lattice boundary.}
+\label{tab:appC-occupation}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$V$ & states & $\log(\Plo/\Phii)$ & $\log(\pi_{\rm lo}/\pi_{\rm hi})$ & edge \\
+\colrule
+$90$  & $51\,256$  & $1.493529$ & $1.244082$ & $9.9\times10^{-6}$ \\
+$140$ & $123\,621$ & $1.493529$ & $1.273467$ & $2.4\times10^{-7}$ \\
+$200$ & $251\,841$ & $1.506285$ & $1.297604$ & $3.2\times10^{-9}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[tb]
+\caption{Invariance under the thermodynamic gauge,
+Sec.~\ref{sec:thermogauge}, on the same three lattices. ``Generator gap'' is the
+largest entrywise difference between the split and unsplit generators, whose
+entries are of order $6\times10^{3}$; ``solve'' is $\|L^{\top}\pi\|_\infty$.}
+\label{tab:appC-invariance}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+$V$ & generator gap & solve \\
+\colrule
+$90$  & $1.5\times10^{-11}$ & $1.0\times10^{-14}$ \\
+$140$ & $2.2\times10^{-11}$ & $3.2\times10^{-15}$ \\
+$200$ & $2.9\times10^{-11}$ & $3.6\times10^{-14}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[tb]
+\caption{Absence of caustics, Sec.~\ref{sec:caustics}. Grid refinement at fixed
+restriction $I\le1.2\,I(c_S)$. A caustic would make the span of $\varphi$ grow
+without bound; it does not, and $\|\Hess I\|$ is unchanged.}
+\label{tab:appC-caustics}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+points/side & sites kept & span of $\varphi$ & $\|\Hess I\|$ \\
+\colrule
+$26$ & $193$ & $0.5626$ & $3.855$ \\
+$34$ & $327$ & $0.5508$ & $3.855$ \\
+$42$ & $502$ & $0.5725$ & $3.855$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+% ---- the claim under test, and the selection question -------------------------
+\bibitem{FW} M.~I. Freidlin and A.~D. Wentzell,
+\emph{Random Perturbations of Dynamical Systems}, 3rd ed.
+(Springer, Berlin, 2012).
+
+\bibitem{Endres2017} R.~G. Endres,
+\emph{Entropy production selects nonequilibrium states in multistable systems},
+Sci. Rep. \textbf{7}, 14437 (2017).
+
+\bibitem{CookEndres2020} J.~Cook and R.~G. Endres,
+\emph{Thermodynamics of switching in multistable non-equilibrium systems},
+J. Chem. Phys. \textbf{152}, 054108 (2020).
+
+\bibitem{NicolisNicolis2010} G.~Nicolis and C.~Nicolis,
+\emph{Stability, complexity and the maximum dissipation conjecture},
+Q. J. R. Meteorol. Soc. \textbf{136}, 1161 (2010).
+
+\bibitem{Schlogl1972} F.~Schl\"ogl,
+\emph{Chemical reaction models for non-equilibrium phase transitions},
+Z. Physik \textbf{253}, 147 (1972).
+
+\bibitem{NicolisPrigogine1977} G.~Nicolis and I.~Prigogine,
+\emph{Self-Organization in Nonequilibrium Systems}
+(Wiley, New York, 1977).
+
+% ---- maximum entropy production -----------------------------------------------
+\bibitem{MartyushevSeleznev2006} L.~M. Martyushev and V.~D. Seleznev,
+\emph{Maximum entropy production principle in physics, chemistry and biology},
+Phys. Rep. \textbf{426}, 1 (2006).
+
+\bibitem{Dewar2003} R.~C. Dewar,
+\emph{Information theory explanation of the fluctuation theorem, maximum entropy
+production and self-organized criticality in non-equilibrium stationary states},
+J. Phys. A \textbf{36}, 631 (2003).
+
+\bibitem{Grinstein2007} G.~Grinstein and R.~Linsker,
+\emph{Comments on a derivation and application of the `maximum entropy
+production' principle},
+J. Phys. A \textbf{40}, 9717 (2007).
+
+\bibitem{Bisker2017} G.~Bisker, M.~Polettini, T.~R. Gingrich and J.~M. Horowitz,
+\emph{Hierarchical bounds on entropy production inferred from partial
+information},
+J. Stat. Mech. \textbf{2017}, 093210 (2017).
+
+\bibitem{vanderMeer2022} J.~van der Meer, B.~Ertel and U.~Seifert,
+\emph{Thermodynamic inference in partially accessible Markov networks: A
+unifying perspective from transition-based waiting time distributions},
+Phys. Rev. X \textbf{12}, 031025 (2022).
+
+\bibitem{Polettini2013} M.~Polettini,
+\emph{Fact-checking Ziegler's maximum entropy production principle beyond the
+linear regime and towards steady states},
+Entropy \textbf{15}, 2570 (2013).
+
+\bibitem{Kleidon2010} A.~Kleidon,
+\emph{A basic introduction to the thermodynamics of the Earth system far from
+equilibrium and maximum entropy production},
+Philos. Trans. R. Soc. B \textbf{365}, 1303 (2010).
+
+\bibitem{MartyushevSeleznev2014} L.~M. Martyushev and V.~D. Seleznev,
+\emph{The restrictions of the maximum entropy production principle},
+Physica A \textbf{410}, 17 (2014).
+
+% ---- minimum entropy production, and maximum calibre --------------------------
+\bibitem{Prigogine1947} I.~Prigogine,
+\emph{\'Etude Thermodynamique des Ph\'enom\`enes Irr\'eversibles}
+(Desoer, Li\`ege, 1947).
+
+\bibitem{Klein1954} M.~J. Klein and P.~H.~E. Meijer,
+\emph{Principle of minimum entropy production},
+Phys. Rev. \textbf{96}, 250 (1954).
+
+\bibitem{Jaynes1980} E.~T. Jaynes,
+\emph{The minimum entropy production principle},
+Annu. Rev. Phys. Chem. \textbf{31}, 579 (1980).
+
+\bibitem{MaesNetocny} C.~Maes and K.~Neto\v{c}n\'y,
+\emph{Minimum entropy production principle from a dynamical fluctuation law},
+J. Math. Phys. \textbf{48}, 053306 (2007).
+
+\bibitem{Presse2013} S.~Press\'e, K.~Ghosh, J.~Lee and K.~A. Dill,
+\emph{Principles of maximum entropy and maximum caliber in statistical physics},
+Rev. Mod. Phys. \textbf{85}, 1115 (2013).
+
+% ---- Landauer: entropy production does not rank states ------------------------
+\bibitem{Landauer1975a} R.~Landauer,
+\emph{Inadequacy of entropy and entropy derivatives in characterizing the steady
+state},
+Phys. Rev. A \textbf{12}, 636 (1975).
+
+\bibitem{Landauer1975b} R.~Landauer,
+\emph{Stability and entropy production in electrical circuits},
+J. Stat. Phys. \textbf{13}, 1 (1975).
+
+\bibitem{Landauer1988} R.~Landauer,
+\emph{Motion out of noisy states},
+J. Stat. Phys. \textbf{53}, 233 (1988).
+
+% ---- stochastic thermodynamics of chemical networks ---------------------------
+\bibitem{Schnakenberg1976} J.~Schnakenberg,
+\emph{Network theory of microscopic and macroscopic behavior of master equation
+systems},
+Rev. Mod. Phys. \textbf{48}, 571 (1976).
+
+\bibitem{RaoEsposito2016} R.~Rao and M.~Esposito,
+\emph{Nonequilibrium thermodynamics of chemical reaction networks: wisdom from
+stochastic thermodynamics},
+Phys. Rev. X \textbf{6}, 041064 (2016).
+
+\bibitem{RMP2025} G.~Falasco and M.~Esposito,
+\emph{Macroscopic stochastic thermodynamics},
+Rev. Mod. Phys. \textbf{97}, 015002 (2025).
+
+\bibitem{Seifert2012} U.~Seifert,
+\emph{Stochastic thermodynamics, fluctuation theorems and molecular machines},
+Rep. Prog. Phys. \textbf{75}, 126001 (2012).
+
+\bibitem{Gaspard2004} P.~Gaspard,
+\emph{Fluctuation theorem for nonequilibrium reactions},
+J. Chem. Phys. \textbf{120}, 8898 (2004).
+
+\bibitem{GeQian2016} H.~Ge and H.~Qian,
+\emph{Mesoscopic kinetic basis of macroscopic chemical thermodynamics: a
+mathematical theory},
+Phys. Rev. E \textbf{94}, 052150 (2016).
+
+% ---- entropy production is not a function of the observed process -------------
+\bibitem{Esposito2012} M.~Esposito,
+\emph{Stochastic thermodynamics under coarse graining},
+Phys. Rev. E \textbf{85}, 041125 (2012).
+
+\bibitem{RaoEsposito2018} R.~Rao and M.~Esposito,
+\emph{Conservation laws shape dissipation},
+New J. Phys. \textbf{20}, 023007 (2018).
+
+\bibitem{Puglisi2010} A.~Puglisi, S.~Pigolotti, L.~Rondoni and A.~Vulpiani,
+\emph{Entropy production and coarse graining in Markov processes},
+J. Stat. Mech. P05015 (2010).
+
+\bibitem{Bo2017} S.~Bo and A.~Celani,
+\emph{Multiple-scale stochastic processes: decimation, averaging and beyond},
+Phys. Rep. \textbf{670}, 1 (2017).
+
+% ---- the Maxwell construction and the Keizer paradox --------------------------
+\bibitem{NicolisLefever1977} G.~Nicolis and R.~Lefever,
+\emph{Comment on the kinetic potential and the Maxwell construction in
+non-equilibrium chemical phase transitions},
+Phys. Lett. A \textbf{62}, 469 (1977).
+
+\bibitem{VellelaQian2009} M.~Vellela and H.~Qian,
+\emph{Stochastic dynamics and non-equilibrium thermodynamics of a bistable
+chemical system: the Schl\"ogl model revisited},
+J. R. Soc. Interface \textbf{6}, 925 (2009).
+
+\bibitem{GeQian2009} H.~Ge and H.~Qian,
+\emph{Thermodynamic limit of a nonequilibrium steady state: Maxwell-type
+construction for a bistable biochemical system},
+Phys. Rev. Lett. \textbf{103}, 148103 (2009).
+
+\bibitem{Keizer1987} J.~Keizer,
+\emph{Statistical Thermodynamics of Nonequilibrium Processes}
+(Springer, New York, 1987).
+
+\bibitem{VellelaQian2007} M.~Vellela and H.~Qian,
+\emph{A quasistationary analysis of a stochastic chemical reaction: Keizer's
+paradox},
+Bull. Math. Biol. \textbf{69}, 1727 (2007).
+
+% ---- eikonal / WKB treatment of the master equation ---------------------------
+\bibitem{Kubo1973} R.~Kubo, K.~Matsuo and K.~Kitahara,
+\emph{Fluctuation and relaxation of macrovariables},
+J. Stat. Phys. \textbf{9}, 51 (1973).
+
+\bibitem{Ludwig1975} D.~Ludwig,
+\emph{Persistence of dynamical systems under random perturbations},
+SIAM Rev. \textbf{17}, 605 (1975).
+
+\bibitem{Hanggi1984} P.~H\"anggi, H.~Grabert, P.~Talkner and H.~Thomas,
+\emph{Bistable systems: master equation versus Fokker--Planck modeling},
+Phys. Rev. A \textbf{29}, 371 (1984).
+
+\bibitem{Dykman1994} M.~I. Dykman, E.~Mori, J.~Ross and P.~M. Hunt,
+\emph{Large fluctuations and optimal paths in chemical kinetics},
+J. Chem. Phys. \textbf{100}, 5735 (1994).
+
+\bibitem{EK2009} C.~Escudero and A.~Kamenev,
+\emph{Switching rates of multistep reactions},
+Phys. Rev. E \textbf{79}, 041149 (2009).
+
+\bibitem{AssafMeerson2017} M.~Assaf and B.~Meerson,
+\emph{WKB theory of large deviations in stochastic populations},
+J. Phys. A \textbf{50}, 263001 (2017).
+
+\bibitem{BlackMcKane2011} A.~J. Black and A.~J. McKane,
+\emph{WKB calculation of an epidemic outbreak distribution},
+J. Stat. Mech. \textbf{2011}, P12006 (2011).
+
+% ---- prefactors, exit problems, nonequilibrium potentials ---------------------
+\bibitem{Kramers1940} H.~A. Kramers,
+\emph{Brownian motion in a field of force and the diffusion model of chemical
+reactions},
+Physica \textbf{7}, 284 (1940).
+
+\bibitem{Hanggi1990} P.~H\"anggi, P.~Talkner and M.~Borkovec,
+\emph{Reaction-rate theory: fifty years after Kramers},
+Rev. Mod. Phys. \textbf{62}, 251 (1990).
+
+\bibitem{BR2016} F.~Bouchet and J.~Reygner,
+\emph{Generalisation of the Eyring--Kramers transition rate formula to
+irreversible diffusion processes},
+Ann. Henri Poincar\'e \textbf{17}, 3499 (2016).
+
+\bibitem{Naeh1990} T.~Naeh, M.~M. K{\l}osek, B.~J. Matkowsky and Z.~Schuss,
+\emph{A direct approach to the exit problem},
+SIAM J. Appl. Math. \textbf{50}, 595 (1990).
+
+\bibitem{MaierStein1993} R.~S. Maier and D.~L. Stein,
+\emph{Escape problem for irreversible systems},
+Phys. Rev. E \textbf{48}, 931 (1993).
+
+\bibitem{MaierStein1997} R.~S. Maier and D.~L. Stein,
+\emph{Limiting exit location distributions in the stochastic exit problem},
+SIAM J. Appl. Math. \textbf{57}, 752 (1997).
+
+\bibitem{Graham1977} R.~Graham,
+\emph{Covariant formulation of non-equilibrium statistical thermodynamics},
+Z. Phys. B \textbf{26}, 397 (1977).
+
+\bibitem{GrahamTel1984} R.~Graham and T.~T\'el,
+\emph{Existence of a potential for dissipative dynamical systems},
+Phys. Rev. Lett. \textbf{52}, 9 (1984).
+
+\bibitem{GrahamTel1985} R.~Graham and T.~T\'el,
+\emph{Weak-noise limit and nonequilibrium potentials of dissipative dynamical
+systems},
+Phys. Rev. A \textbf{31}, 1109 (1985).
+
+\bibitem{Ao2004} P.~Ao,
+\emph{Potential in stochastic differential equations: novel construction},
+J. Phys. A \textbf{37}, L25 (2004).
+
+% ---- macroscopic fluctuation theory, landscape and flux -----------------------
+\bibitem{Bertini2001} L.~Bertini, A.~De Sole, D.~Gabrielli, G.~Jona-Lasinio and
+C.~Landim,
+\emph{Fluctuations in stationary nonequilibrium states of irreversible processes},
+Phys. Rev. Lett. \textbf{87}, 040601 (2001).
+
+\bibitem{Bertini2015} L.~Bertini, A.~De Sole, D.~Gabrielli, G.~Jona-Lasinio and
+C.~Landim,
+\emph{Macroscopic fluctuation theory},
+Rev. Mod. Phys. \textbf{87}, 593 (2015).
+
+\bibitem{WangXuWang2008} J.~Wang, L.~Xu and E.~Wang,
+\emph{Potential landscape and flux framework of nonequilibrium networks: robustness,
+dissipation, and coherence of biochemical oscillations},
+Proc. Natl. Acad. Sci. USA \textbf{105}, 12271 (2008).
+
+\bibitem{Wang2015} J.~Wang,
+\emph{Landscape and flux theory of non-equilibrium dynamical systems with
+application to biology},
+Adv. Phys. \textbf{64}, 1 (2015).
+
+% ---- the toggle switch as a model ---------------------------------------------
+\bibitem{Gardner2000} T.~S. Gardner, C.~R. Cantor and J.~J. Collins,
+\emph{Construction of a genetic toggle switch in \emph{Escherichia coli}},
+Nature \textbf{403}, 339 (2000).
+
+\bibitem{WarrenTenWolde2005} P.~B. Warren and P.~R. ten Wolde,
+\emph{Chemical models of genetic toggle switches},
+J. Phys. Chem. B \textbf{109}, 6812 (2005).
+
+% ---- simulation and the chemical Langevin equation ----------------------------
+\bibitem{Gillespie1977} D.~T. Gillespie,
+\emph{Exact stochastic simulation of coupled chemical reactions},
+J. Phys. Chem. \textbf{81}, 2340 (1977).
+
+\bibitem{Gillespie2000} D.~T. Gillespie,
+\emph{The chemical Langevin equation},
+J. Chem. Phys. \textbf{113}, 297 (2000).
+
+\bibitem{Gardiner2009} C.~W. Gardiner,
+\emph{Stochastic Methods: A Handbook for the Natural and Social Sciences},
+4th ed. (Springer, Berlin, 2009).
+
+\end{thebibliography}
+
+\end{document}

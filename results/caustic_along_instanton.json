@@ -1,0 +1,62 @@
+{
+ "beta2_gamma3": {
+  "saddle_hessian_scale": 1.2552266044507054,
+  "saddle_hessian_eigenvalues": [
+   -0.21321460222851835,
+   2.2062719520596357
+  ],
+  "lo": {
+   "ran_away": false,
+   "path_length": 62.63977829686507,
+   "max_abs_Z": 2.044699224888141
+  },
+  "hi": {
+   "ran_away": true,
+   "path_length": 62.96442748306184,
+   "max_abs_Z": 999999.993590982,
+   "dist_to_saddle": 0.001069484948245176,
+   "dist_to_well": 1.0077888137198676,
+   "time_fraction": 0.8300101545156884,
+   "eigenvalues": [
+    -1183280.9241339301,
+    2.029785394202918
+   ]
+  }
+ },
+ "beta15_gamma4": {
+  "saddle_hessian_scale": 1.520591216186672,
+  "saddle_hessian_eigenvalues": [
+   -0.20854480417650134,
+   2.0924530289327894
+  ],
+  "lo": {
+   "ran_away": false,
+   "path_length": 50.709434431003196,
+   "max_abs_Z": 1.9308694863787694
+  },
+  "hi": {
+   "ran_away": true,
+   "path_length": 52.22803081342225,
+   "max_abs_Z": 999999.9952391544,
+   "dist_to_saddle": 0.0016218032182266895,
+   "dist_to_well": 1.085851203686281,
+   "time_fraction": 0.8070880951867702,
+   "eigenvalues": [
+    -1003538.2714152072,
+    1.3974571365397424
+   ]
+  }
+ },
+ "summary": {
+  "n_legs": 4,
+  "n_bounded_throughout": 2,
+  "n_runaway_inside_matching_radius": 2,
+  "n_runaway_in_the_traversed_region": 0,
+  "largest_distance_to_saddle_of_a_runaway": 0.0016218032182266895,
+  "matching_radius": [
+   0.08,
+   0.14
+  ],
+  "runaway_threshold": 1000000.0
+ }
+}

@@ -1,0 +1,96 @@
+{
+  "members": [
+    {
+      "frac": 0.25,
+      "roots": [
+        1.0,
+        21.035649947875218,
+        81.14259979150087
+      ],
+      "shift_quadrature": 0.6640468084910258,
+      "shift_closed_form": 0.6640468084910252,
+      "shift_relative_gap": 1.0031428601980795e-15,
+      "occupation_density_dependent": 33.597068416253606,
+      "occupation_mass_action": 65.2669395281883,
+      "factor": 1.942637932558825,
+      "occupation_mass_action_chain": null
+    },
+    {
+      "frac": 0.3,
+      "roots": [
+        1.0,
+        7.221907105287756,
+        21.739690350959187
+      ],
+      "shift_quadrature": 0.2804012824754747,
+      "shift_closed_form": 0.28040128247547447,
+      "shift_relative_gap": 7.918815597587448e-16,
+      "occupation_density_dependent": 13.36718760309308,
+      "occupation_mass_action": 17.69362314126358,
+      "factor": 1.3236608676883825,
+      "occupation_mass_action_chain": null
+    },
+    {
+      "frac": 0.35,
+      "roots": [
+        1.0,
+        3.6434120752199193,
+        8.55260592919977
+      ],
+      "shift_quadrature": 0.10745796342616698,
+      "shift_closed_form": 0.10745796342616698,
+      "shift_relative_gap": 0.0,
+      "occupation_density_dependent": 6.458955646866336,
+      "occupation_mass_action": 7.191685762569147,
+      "factor": 1.1134440543895523,
+      "occupation_mass_action_chain": null
+    },
+    {
+      "frac": 0.4,
+      "roots": [
+        1.0,
+        2.177233402379037,
+        3.9430835059475915
+      ],
+      "shift_quadrature": 0.03037845775562537,
+      "shift_closed_form": 0.0303784577556252,
+      "shift_relative_gap": 5.596166270627961e-15,
+      "occupation_density_dependent": 3.375405954438557,
+      "occupation_mass_action": 3.4795189714707133,
+      "factor": 1.030844591269163,
+      "occupation_mass_action_chain": 3.4793991903378205
+    },
+    {
+      "frac": 0.45,
+      "roots": [
+        1.0,
+        1.4304431742383135,
+        1.956540387196252
+      ],
+      "shift_quadrature": 0.0037227990739469438,
+      "shift_closed_form": 0.003722799073946792,
+      "shift_relative_gap": 4.077262864123455e-14,
+      "occupation_density_dependent": 1.8255061699313269,
+      "occupation_mass_action": 1.8323148283803523,
+      "factor": 1.0037297372976184,
+      "occupation_mass_action_chain": 1.818609715434737
+    }
+  ],
+  "shift_coefficients": [
+    {
+      "frac": 0.3,
+      "coefficient_density_dependent": 0.1414752954227694,
+      "coefficient_mass_action": 0.15677528312124137
+    },
+    {
+      "frac": 0.35,
+      "coefficient_density_dependent": 0.2961762713235495,
+      "coefficient_mass_action": 0.3132371402695065
+    },
+    {
+      "frac": 0.4,
+      "coefficient_density_dependent": 0.5226426598965819,
+      "coefficient_mass_action": 0.5356939335230125
+    }
+  ]
+}

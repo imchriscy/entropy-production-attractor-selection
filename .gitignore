@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+
+# LaTeX build products; the manuscript is on arXiv, this repo carries the source
+*.aux
+*.log
+!results/*.log
+*.out
+*.blg
+*.synctex.gz
+paper/*.pdf
+!paper/figs/*.pdf
