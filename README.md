@@ -1,8 +1,11 @@
 # Entropy production does not select attractors
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21752746.svg)](https://doi.org/10.5281/zenodo.21752746)
+
 Code and data for the paper *Entropy production does not select attractors:
 closed-form counter-examples, a thermodynamic gauge freedom, and the prefactor
-that does decide* (Yang Chen).
+that does decide* (Yang Chen). The manuscript itself is in
+[`paper/pre_selection.pdf`](paper/pre_selection.pdf).
 
 Every number quoted in the paper is produced by the scripts here and stored in
 `results/` as JSON. A verification script re-derives each of them from those
